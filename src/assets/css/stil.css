@@ -52,14 +52,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, svg { display: block; max-width: 100%; height: auto; }
-a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: max(1px, 0.07em); }
+a:hover { text-decoration-thickness: max(2px, 0.12em); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: #cfe0ec; }
 
 h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; margin: 0 0 var(--s4); letter-spacing: -0.015em; text-wrap: balance; }
-h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 750; letter-spacing: -0.025em; }
-h2 { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem); font-weight: 720; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 700; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem); font-weight: 680; letter-spacing: -0.01em; }
 h3, .h3 { font-size: 1.1875rem; font-weight: 680; line-height: 1.3; letter-spacing: -0.01em; }
 p { margin: 0 0 var(--s4); }
 ul, ol { margin: 0 0 var(--s4); padding-left: 1.25em; }
@@ -76,6 +76,7 @@ strong { font-weight: 650; }
 .nowrap { white-space: nowrap; }
 
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.wrap--narrow { max-width: calc(820px + 2 * var(--pad)); }
 .section { padding-block: var(--s8); }
 .section--tight { padding-block: var(--s7); }
 .section--surface { background: var(--surface); }
@@ -175,14 +176,15 @@ strong { font-weight: 650; }
 @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
 .card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s5); display: flex; flex-direction: column; }
 .section--surface .card { background: var(--white); box-shadow: var(--shadow); }
-.card h3 { margin-bottom: var(--s2); }
+.card :is(h2, h3) { margin-bottom: var(--s2); }
+.card h2, .aside-card h2 { font-size: 1.1875rem; font-weight: 680; line-height: 1.3; letter-spacing: -0.01em; }
 .card p:last-child { margin-bottom: 0; }
 .card-link { position: relative; transition: box-shadow .2s ease-out, transform .2s ease-out; }
 .card-link:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
-.card-link h3 a { color: var(--ink); text-decoration: none; }
-.card-link h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+.card-link :is(h2, h3) a { color: var(--ink); text-decoration: none; }
+.card-link :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
 .card-link:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
-.card-link h3 a:focus-visible { outline: none; }
+.card-link :is(h2, h3) a:focus-visible { outline: none; }
 .card-media { margin: calc(var(--s5) * -1) calc(var(--s5) * -1) var(--s5); border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; aspect-ratio: 3 / 2; background: var(--surface-2); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -511,7 +513,7 @@ main p, .prose li, .checklist li, .review-val { max-width: 37em; }
 /* Mindestgröße für Tippziele (WCAG 2.5.8): Textlinks bekommen Innenabstand ohne Einfluss auf die Zeilenhöhe */
 a:not(.btn):not(.brand):not(.skip) { padding-block: 4px; }
 .btn { padding-block: 10px; }
-.card-link h3 a { display: inline-block; min-height: 24px; padding-block: 0; }
+.card-link :is(h2, h3) a { display: inline-block; min-height: 24px; padding-block: 0; }
 .site-footer .contact-list svg { color: #8fb3cc; }
 .site-footer .brand svg rect { fill: #24506f; }
 .section:not(.section--surface) + .section--tight[aria-labelledby="kontakt-band"] { padding-top: 0; }
@@ -530,3 +532,6 @@ a:not(.btn):not(.brand):not(.skip) { padding-block: 4px; }
   .site-header .menu-btn { padding: 0 var(--s3); }
 }
 #buchung:not(.is-ready), #b-summary:not(.is-ready) { visibility: hidden; }
+
+/* Logo verhält sich wie eine Grafik: kein Hover-Effekt */
+a.brand, a.brand:is(:hover, :active), .site-footer a.brand:is(:hover, :active) { text-decoration: none; }

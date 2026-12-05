@@ -94,7 +94,7 @@ def startseite(heute):
   <ul class="team team--auto">{team}</ul>
 </div></section>'''
 
-    fragen = f'''<section class="section section--surface" aria-labelledby="h-faq"><div class="wrap">
+    fragen = f'''<section class="section section--surface" aria-labelledby="h-faq"><div class="wrap wrap--narrow">
   <div class="section-head section-head--row"><div><h2 id="h-faq">Häufige Fragen</h2></div>
   <a class="link-arrow" href="/wissen/faq/">Alle Fragen und Antworten {icon("arrow-right")}</a></div>
   {faq_html(FAQ_ALLGEMEIN[:5])}
