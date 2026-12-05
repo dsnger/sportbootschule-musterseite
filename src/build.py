@@ -231,15 +231,20 @@ def sektionen(html):
 
 
 def relativ(html, pfad):
+    if pfad == "/404.html":  # wird unter beliebigen Pfaden ausgeliefert: absolute Adressen
+        rel_ = lambda u, _p: BASE + u.lstrip("/") if u.startswith("/") else u
+    else:
+        rel_ = rel
+
     def a(m):
-        return f'{m.group(1)}="{rel(m.group(2), pfad)}"'
+        return f'{m.group(1)}="{rel_(m.group(2), pfad)}"'
 
     def s(m):
         teile = []
         for part in m.group(1).split(","):
             part = part.strip()
             url, _, w = part.partition(" ")
-            teile.append(f"{rel(url, pfad)} {w}".strip())
+            teile.append(f"{rel_(url, pfad)} {w}".strip())
         return 'srcset="' + ", ".join(teile) + '"'
     html = ATTR.sub(a, html)
     html = SRCSET.sub(s, html)
