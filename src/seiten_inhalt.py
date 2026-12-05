@@ -26,7 +26,7 @@ def quotes():
 
 # ---------------------------------------------------------------------------
 def startseite(heute):
-    top = [kurs(s) for s in ("sbf-binnen-motor", "sbf-see", "sbf-binnen-segel", "sks", "sbf-kombi", "funk")]
+    top = [kurs(s) for s in ("sbf-binnen-motor", "sbf-see", "sks")]
     b = SCHULE["bewertung"]
     hero = f'''<section class="hero"><div class="wrap hero-grid">
   <div>
@@ -48,7 +48,7 @@ def startseite(heute):
     kurse_sec = f'''<section class="section section--surface" aria-labelledby="h-kurse"><div class="wrap">
   <div class="section-head section-head--row"><div><h2 id="h-kurse">Beliebte Kurse</h2>
   <p>Jeder Theoriekurs läuft am Wochenende, an Abenden oder live online. Die Praxis buchen Sie danach flexibel im Online-Kalender.</p></div>
-  <a class="link-arrow" href="/kurse/">Alle Kurse ansehen {icon("arrow-right")}</a></div>
+  <a class="link-arrow" href="/kurse/">Alle 15 Kurse vergleichen {icon("arrow-right")}</a></div>
   <div class="grid grid-3">{"".join(kurs_karte(k) for k in top)}</div>
 </div></section>'''
 
@@ -75,12 +75,12 @@ def startseite(heute):
   </div>
 </div></section>'''
 
-    toerns = [kurs(s) for s in ("toern-kurz", "toern-ausbildung", "toern-urlaub")]
-    toern_sec = f'''<section class="section" aria-labelledby="h-toerns"><div class="wrap">
-  <div class="section-head section-head--row"><div><h2 id="h-toerns">Mitsegeln auf Ostsee und Mittelmeer</h2>
-  <p>Auf unseren Törns segeln Sie mit Skipper. Sie sammeln Seemeilen für den SKS oder genießen Urlaub an Bord.</p></div>
-  <a class="link-arrow" href="/toerns/">Alle Törns {icon("arrow-right")}</a></div>
-  <div class="grid grid-3">{"".join(kurs_karte(k, mit_bild=True) for k in toerns)}</div>
+    toern_sec = f'''<section class="section" aria-labelledby="h-toerns"><div class="wrap media-text">
+  <div class="media">{bild(kurs("toern-kurz")["bild"], "(min-width: 900px) 560px, 100vw")}</div>
+  <div><h2 id="h-toerns">Mitsegeln auf Ostsee und Mittelmeer</h2>
+  <p>Auf unseren Törns segeln Sie mit Skipper. Sie sammeln Seemeilen für den SKS oder genießen Urlaub an Bord.</p>
+  <p>Vom Kurztörn ab Heiligenhafen bis zur Woche in der Dänischen Südsee, ohne Vorkenntnisse ab {euro(kurs("toern-kurz")["preis"])}.</p>
+  <p class="mb-0"><a class="link-arrow" href="/toerns/">Törns ansehen {icon("arrow-right")}</a></p></div>
 </div></section>'''
 
     stimmen = f'''<section class="section section--surface" aria-labelledby="h-stimmen"><div class="wrap">{quotes()}</div></section>'''
@@ -119,6 +119,21 @@ def startseite(heute):
 
 
 # ---------------------------------------------------------------------------
+def vergleich_zeile(k):
+    nt = naechster_termin(k)
+    termin = f"{datum_kurz(nt['start'])}{nt['start'].year}" if nt else "auf Anfrage"
+    vor = k.get("voraussetzung") or "keine"
+    return f'''<article class="compare-row card-link">
+  <div class="cmp-main"><h3><a href="{kurs_url(k)}">{e(k["name"])}</a></h3><p class="small muted">{e(k["lead"])}</p></div>
+  <dl class="cmp-facts">
+    <div><dt>Dauer</dt><dd>{e(k["dauer"])}</dd></div>
+    <div><dt>Voraussetzung</dt><dd>{e(vor)}, ab {k["alter"]} Jahren</dd></div>
+    <div><dt>Nächster Termin</dt><dd>{e(termin)}</dd></div>
+  </dl>
+  <div class="cmp-price"><span class="price">{preis_ab(k)}</span><span class="link-arrow" aria-hidden="true">Details {icon("arrow-right")}</span></div>
+</article>'''
+
+
 def kurse_uebersicht(heute):
     gruppen = [("fuehrerschein", "Führerscheine für Motorboot und Segelyacht", "Amtliche Sportbootführerscheine von Binnen bis Küste."),
                ("funk", "Funk und Seenotsignale", "Funkzeugnisse und Pyroschein, oft Pflicht für Charter."),
@@ -132,7 +147,7 @@ def kurse_uebersicht(heute):
         surf = " section--surface" if i % 2 == 0 else ""
         secs.append(f'''<section class="section{surf}" id="{kat}" aria-labelledby="h-{kat}"><div class="wrap">
   <div class="section-head"><h2 id="h-{kat}">{e(titel)}</h2><p>{e(text)}</p></div>
-  <div class="grid grid-3">{"".join(kurs_karte(k) for k in ks)}</div>
+  <div class="compare-list">{"".join(vergleich_zeile(k) for k in ks)}</div>
 </div></section>''')
     sem = f'''<section class="section" aria-labelledby="h-sem"><div class="wrap media-text">
   <div class="media">{bild("seekarte", "(min-width: 900px) 560px, 100vw")}</div>
