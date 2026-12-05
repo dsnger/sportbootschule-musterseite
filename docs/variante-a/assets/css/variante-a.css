@@ -58,12 +58,12 @@ main picture img { filter: saturate(.92) sepia(.06); }
 }
 @media (max-width: 639px) { .mast-rechts .header-cta { display: none; } }
 
-/* Hero: Schrift zuerst, Bild als Panorama mit Bildunterschrift */
-.hero-a { padding-block: var(--s6) var(--s8); }
-.hero-a-grid { display: grid; gap: var(--s5); }
-@media (min-width: 960px) { .hero-a-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: var(--s8); } }
-.hero-a h1 { font-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.75rem); line-height: 1.04; margin: 0; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
-.hero-a-side .lead { margin-bottom: var(--s5); }
+/* Hero wie ein Titelblatt: zentrierte Schlagzeile, darunter das Panorama mit Bildunterschrift */
+.hero-a { padding-block: var(--s7) var(--s8); }
+.hero-a-titel { text-align: center; max-width: 980px; margin-inline: auto; }
+.hero-a h1 { font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5.25rem); line-height: 1.02; margin: 0 auto var(--s5); font-weight: 420; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; max-width: 15ch; }
+.hero-a .lead { margin-inline: auto; margin-bottom: var(--s6); font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); color: var(--muted); max-width: 36ch; }
+.hero-a .actions { justify-content: center; }
 figure { margin: 0; }
 .hero-a-fig, .a-bild-breit { margin-top: var(--s7); }
 .hero-a-fig picture, .a-bild-breit picture { display: block; aspect-ratio: 21 / 9; overflow: hidden; background: var(--surface-2); }
@@ -161,3 +161,14 @@ figcaption { font-family: var(--serif); font-style: italic; color: var(--muted);
 .v-a .site-footer .contact-list svg { color: var(--navy); }
 .v-a .fiction { color: var(--muted); }
 .v-a .footer-brand .brand-sub, .fuss-a-marke .brand-sub { color: var(--muted); }
+
+/* Porträt des Gründers wie eine Magazinreportage */
+.portraet-a-grid { display: grid; gap: var(--s6); }
+@media (min-width: 960px) { .portraet-a-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: start; } }
+.portraet-a-bild picture { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-2); }
+.portraet-a-bild img { width: 100%; height: 100%; object-fit: cover; }
+.portraet-a-text h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.08; max-width: 16ch; }
+.portraet-a .team-a { margin: var(--s6) 0; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .portraet-a .team-a { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.haltung-a .a-standfirst::first-letter { float: left; font-size: 3.4em; line-height: .86; padding: .06em .08em 0 0; color: var(--navy); font-weight: 500; }
+@media (max-width: 399px) { .hero-a h1 { font-size: 2.125rem; hyphens: auto; -webkit-hyphens: auto; } }

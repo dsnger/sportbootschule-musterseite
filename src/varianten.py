@@ -61,16 +61,17 @@ VARIANTEN = {
     "b": {
         "id": "b",
         "pfad": "variante-b/",
-        "ersetzen": [('Schulungsraum Altona', 'Schulungszentrum Hammerbrook'), ('Hamburg-Altona', 'Hamburg-Hammerbrook'), ('S-Bahnhof Altona', 'S-Bahnhof Hammerbrook'), ('S-Bahn bis Altona', 'S-Bahn bis Hammerbrook'), ('Lotsenstieg 7', 'Peilstraße 9'), ('22767', '20097'), ('Bootshaus Dove-Elbe', 'Steganlage Dove-Elbe'), ('Achterdeich 40', 'Schleusendeich 12'), ('Achterdeich', 'Schleusendeich'), ('66969 412', '66969 458'), ('66969412', '66969458')],
-        "name": "Kurslinie",
-        "domain": "kurslinie.example",
-        "theme": "#1a2329",
+        "ersetzen": [('Schulungsraum Altona', 'Schulungszentrum Hammerbrook'), ('Hamburg-Altona', 'Hamburg-Hammerbrook'), ('S-Bahnhof Altona', 'S-Bahnhof Hammerbrook'), ('S-Bahn bis Altona', 'S-Bahn bis Hammerbrook'), ('Lotsenstieg 7', 'Peilstraße 9'), ('22767', '20097'), ('Bootshaus Dove-Elbe', 'Steganlage Dove-Elbe'), ('Achterdeich 40', 'Schleusendeich 12'), ('Achterdeich', 'Schleusendeich'), ('66969 412', '66969 458'), ('66969412', '66969458'), ('Jule Petersen', 'Jule Brandt')],
+        "name": "Möwenhus",
+        "domain": "moewenhus.example",
+        "theme": "#0f4f57",
         "css": "variante-b.css",
-        "fonts": ["ibm-plex-sans.woff2", "ibm-plex-mono-500.woff2"],
+        "fonts": ["fraunces.woff2", "nunito.woff2"],
         "logo": ('<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
-                 '<rect width="40" height="40" rx="3" fill="#1a2329"/>'
-                 '<path d="M10 29 30 11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 5.5"/>'
-                 '<circle cx="10" cy="29" r="3.5" fill="#fff"/><circle cx="30" cy="11" r="3.5" fill="#5aa0f2"/></svg>'),
+                 '<rect width="40" height="40" rx="12" fill="#0f4f57"/>'
+                 '<circle cx="27" cy="13" r="4" fill="#f2b880"/>'
+                 '<path d="M8 21c3.2-3.6 6.8-3.6 10 0 3.2-3.6 6.8-3.6 10 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+                 '<path d="M8 29c2.7 1.8 5.3 1.8 8 0s5.3-1.8 8 0 5.3 1.8 8 0" fill="none" stroke="#9fd3d0" stroke-width="2.2" stroke-linecap="round"/></svg>'),
         "hero": "split",
         "hero_bild": "motorboot",
         "trust": False,  # die Kennzahlen darunter sagen dasselbe

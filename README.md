@@ -14,8 +14,8 @@ Drei weitere erfundene Schulen auf demselben Kern (Seiten, Inhalte, Buchung, Bar
 
 | Variante | Name | Idee | Navigation | Startseite | Kursübersicht | Kursseite |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | Seezeichen | Magazin | Kopfzeile wie eine Zeitung, Rubriken darunter | Schrift zuerst, Panorama mit Bildunterschrift, Kursverzeichnis, großes Zitat | Verzeichnis je Bereich | Lesespalte mit Inhaltsverzeichnis |
-| B | Kurslinie | Werkzeug | feste dunkle Seitenleiste | nächste freie Termine statt Bild, Vergleichstabelle, Kostenrechnung | eine Vergleichstabelle | Buchungskarte rechts, Termine als Liste |
+| A | Seezeichen | Magazin | Kopfzeile wie eine Zeitung, Rubriken darunter | zentriertes Titelblatt, Panorama mit Bildunterschrift, Initiale, Kursverzeichnis, großes Zitat, Gründerporträt | Verzeichnis je Bereich | Lesespalte mit Inhaltsverzeichnis |
+| B | Möwenhus | Familienbetrieb | schwebende runde Kopfleiste | Inhaber Henrik und Jule im Hero, freie Plätze, Brief mit Unterschrift, Team mit runden Porträts | Vergleichstabelle | Buchungskarte mit persönlicher Ansprechpartnerin |
 | C | Luvkante | bildstark | Vollbild-Menü auf allen Breiten | Vollbild-Hero, drei Bildwege, Karussell, große Zahlen | Bildband je Bereich | Bild neben dem Titel, Termine als Kacheln |
 
 Text auf Fotos nur bei fest gewählten Bildern (Hero, Bildwege, Bildbänder), Kontrast gemessen gegen das hellste Prozent der Bildpunkte hinter dem Text. Kursbilder wechseln, darum steht der Kurstitel daneben.
