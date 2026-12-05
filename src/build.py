@@ -256,7 +256,7 @@ def schreiben():
         shutil.rmtree(DIST)
     os.makedirs(DIST)
     for pfad, html in SEITEN.items():
-        html = relativ(sektionen(html), pfad)
+        html = relativ(sektionen(html).replace('href="/buchen/?', 'rel="nofollow" href="/buchen/?'), pfad)
         ziel = os.path.join(DIST, pfad.lstrip("/"))
         if pfad.endswith("/"):
             ziel = os.path.join(ziel, "index.html")
