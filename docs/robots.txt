@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dsnger.github.io/sportbootschule-musterseite/sitemap.xml

@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+await p.goto('http://localhost:8080/kurse/sks/');
+await p.click('.site-header .menu-btn'); await p.waitForTimeout(400);
+await p.screenshot({ path: '/tmp/menu.png' });
+await p.keyboard.press('Escape');
+await p.goto('http://localhost:8080/buchen/?kurs=funk&termin=2027-01-30-wochenende');
+await p.click('[data-step="1"] [data-next]'); await p.fill('#p-name-0', 'Erika Muster'); await p.fill('#p-geb-0', '1990-05-01');
+await p.screenshot({ path: '/tmp/b2.png', fullPage: true });
+await p.click('[data-step="2"] [data-next]');
+for (const [k, v] of [['k-vorname','Erika'],['k-nachname','Muster'],['k-email','e@beispiel.de'],['k-strasse','Weg 1'],['k-plz','22767'],['k-ort','Hamburg']]) await p.fill('#' + k, v);
+await p.click('[data-step="3"] [data-next]'); await p.waitForTimeout(200);
+await p.screenshot({ path: '/tmp/b4.png', fullPage: true });
+await p.check('#b-agb'); await p.click('#b-submit'); await p.waitForTimeout(200);
+await p.screenshot({ path: '/tmp/b5.png' });
+await b.close();
