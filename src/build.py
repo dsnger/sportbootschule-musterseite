@@ -181,6 +181,13 @@ def kursseite(k):
 <a class="btn btn-primary btn-small" href="#termine" tabindex="-1">Termin wählen</a></div>'''
 
     inhalt = hero + ankernav + ueberblick + ablauf_sec + termine_sec + kosten_sec + vor_sec + fragen_sec + verw_sec + cta_band() + bar
+    if V["id"]:
+        import layouts
+        if V["id"] in ("b", "c"):
+            termine_sec = re.sub(r'<ul class="dates">.*?</ul>', lambda m: layouts.termine_varianten(k, zukunft), termine_sec, count=1, flags=re.S)
+        inhalt = layouts.kursseite(k, teile, {"anker": ankernav, "ueberblick": ueberblick, "ablauf": ablauf_sec, "termine": termine_sec,
+                                              "kosten": kosten_sec, "voraussetzungen": vor_sec, "fragen": fragen_sec,
+                                              "verwandt": verw_sec, "leiste": bar})
 
     instanzen = []
     for t in zukunft:
@@ -262,6 +269,8 @@ def marke(html):
     if not V["id"]:
         return html
     html = html.replace("Ankerlicht", V["name"]).replace("ankerlicht.example", V["domain"])
+    for alt, neu in V.get("ersetzen", []):
+        html = html.replace(alt, neu)
     html = re.sub(re.escape(BASE) + r"(assets/img/[a-z-]+-\d+\.(?:avif|webp))", ROOT_BASE + r"\1", html)
     return html
 

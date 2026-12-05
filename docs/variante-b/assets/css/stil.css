@@ -610,28 +610,6 @@ a.brand, a.brand:is(:hover, :active), .site-footer a.brand:is(:hover, :active) {
    Baustein-Varianten (Kern): werden je nach Variante auf der Startseite
    eingesetzt. Farben, Schriften und Radien kommen aus den Tokens.
    ------------------------------------------------------------------ */
-.eyebrow { font-size: .875rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--s3); }
-
-/* Hero mittig mit Panoramabild */
-.hero--mittig .hero-text { max-width: 860px; margin-inline: auto; text-align: center; }
-.hero--mittig .lead { margin-inline: auto; }
-.hero--mittig .actions, .hero--mittig .trust { justify-content: center; }
-.hero-media--pano { aspect-ratio: 21 / 9; margin-top: var(--s7); }
-@media (max-width: 639px) { .hero-media--pano { aspect-ratio: 4 / 3; margin-top: var(--s6); } }
-
-/* Hero als Vollbild mit Text auf dunklem Verlauf */
-.hero--vollbild { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(80vh, 760px); padding: 0; background: var(--navy-dark); color: #fff; }
-.hero--vollbild .hero-bg { position: absolute; inset: 0; z-index: -2; }
-.hero--vollbild .hero-bg picture, .hero--vollbild .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
-.hero--vollbild::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(5, 25, 45, .94) 0%, rgba(5, 25, 45, .84) 50%, rgba(5, 25, 45, .48) 100%); }
-.hero--vollbild .hero-text { padding-block: 168px var(--s8); }
-.hero--vollbild h1 { color: #fff; max-width: 16ch; }
-.hero--vollbild .lead { color: #dbe6f0; }
-.hero--vollbild .link-arrow { color: #fff; }
-.hero--vollbild .trust { color: #dbe6f0; }
-.hero--vollbild .trust svg, .hero--vollbild .stars { color: #fff; }
-@media (min-width: 960px) { .hero--vollbild .hero-text { padding-block: 200px var(--s9); } }
-
 /* Kennzahlen unter dem Hero */
 .hero + .kennzahlen-sec { padding-top: 0; }
 .kennzahlen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin: 0; }

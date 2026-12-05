@@ -10,7 +10,7 @@ from varianten import V
 
 ROOT_BASE = "https://dsnger.github.io/sportbootschule-musterseite/"
 BASE = ROOT_BASE + V["pfad"]
-VERSION = "20261205-2"
+VERSION = "20261205-3"
 
 NAV = [
     ("/kurse/", "Kurse"),
@@ -232,6 +232,9 @@ def header(pfad):
             kl = ' class="is-active"' if aktiv and h != pfad else ''
             nav.append(f'<li><a href="{h}"{cur(h)}{kl}>{e(n)}</a></li>')
             mob.append(f'<li><a href="{h}"{cur(h)}>{e(n)}</a></li>')
+    if V["id"]:
+        import layouts
+        return layouts.header(pfad, cur, in_bereich, panel)
     nav = "".join(nav)
     marke = (f'<a class="brand" href="/">{LOGO_MARK}<span class="brand-text"><span class="brand-name">Ankerlicht</span>'
              f'<span class="brand-sub">Segel- und Motorbootschule Hamburg</span></span></a>')
@@ -263,6 +266,9 @@ def header(pfad):
 
 
 def footer():
+    if V["id"]:
+        import layouts
+        return layouts.footer().replace("{VERSION}", VERSION)
     t, pr = SCHULE["theorie"], SCHULE["praxis"]
     return f'''</main>
 <footer class="site-footer">
@@ -375,6 +381,9 @@ def faq_ld(liste):
 
 
 def cta_band(titel="Fragen zu Kurs oder Termin?", text="Wir beraten Sie gerne, auch zur Frage, welcher Schein zu Ihren Plänen passt."):
+    if V["id"]:
+        import layouts
+        return layouts.kontakt_band()
     return f'''<section class="section section--tight" aria-labelledby="kontakt-band"><div class="wrap"><div class="cta-band">
   <div><h2 id="kontakt-band">{e(titel)}</h2><p>{e(text)} {e(SCHULE['theorie']['zeiten'])}.</p>
   <p class="contact-line"><a href="tel:{SCHULE['telefon_href']}">{icon("phone")}{SCHULE['telefon']}</a><a href="mailto:{SCHULE['email']}">{icon("mail")}{SCHULE['email']}</a><a href="{SCHULE['whatsapp_href']}" rel="noopener">{icon("message-circle")}WhatsApp</a></p></div>

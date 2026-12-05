@@ -14,6 +14,9 @@ P = SCHULE["praxis"]
 
 
 def page_head(teile, h1, lead, extra=""):
+    if V["id"]:
+        import layouts
+        return layouts.page_head(teile, h1, lead, extra)
     return f'''<section class="page-head"><div class="wrap">{breadcrumb(teile)}<h1>{e(h1)}</h1><p class="lead">{lead}</p>{extra}</div></section>'''
 
 
@@ -46,6 +49,12 @@ def flaechen_wechseln(html):
 
 # ---------------------------------------------------------------------------
 def startseite(heute):
+    if V["id"]:
+        import layouts
+        ld = org_ld() + [{"@type": "WebSite", "name": SCHULE["langname"], "url": BASE, "inLanguage": "de-DE"}, faq_ld(FAQ_ALLGEMEIN[:5])]
+        return ("/", "Bootsführerschein und Segelkurse in Hamburg | Ankerlicht",
+                "Sportbootführerschein Binnen und See, Segelschein, SKS und Törns in Hamburg. Theorie live online oder vor Ort, Praxis an der Dove-Elbe. 4,9 Sterne bei Google.",
+                layouts.startseite(), ld)
     top = [kurs(s) for s in ("sbf-binnen-motor", "sbf-see", "sks")]
     b = SCHULE["bewertung"]
     trust = f'''<ul class="trust">
@@ -211,6 +220,9 @@ def kurse_uebersicht(heute):
     head = page_head([("/kurse/", "Kurse")], "Kurse und Führerscheine in Hamburg",
                      "Vom ersten Segeltag bis zum Sportseeschifferschein. Sie wissen noch nicht, welcher Schein passt? Der <a href=\"/kurse/kursfinder/\">Kursfinder</a> zeigt es Ihnen in drei Fragen.", chips)
     inhalt = head + "".join(secs) + sem + cta_band()
+    if V["id"]:
+        import layouts
+        inhalt = layouts.kurse_uebersicht(sem)
     ld = [ld_breadcrumb([("/kurse/", "Kurse")]),
           {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + kurs_url(k).lstrip("/"), "name": k["name"]} for i, k in enumerate(KURSE)]}]
     return ("/kurse/", "Kurse: Bootsführerschein und Segeln Hamburg | Ankerlicht",

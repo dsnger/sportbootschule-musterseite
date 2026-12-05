@@ -35,6 +35,7 @@ VARIANTEN = {
     "a": {
         "id": "a",
         "pfad": "variante-a/",
+        "ersetzen": [('Schulungsraum Altona', 'Lehrsaal Ottensen'), ('Hamburg-Altona', 'Hamburg-Ottensen'), ('S-Bahnhof Altona', 'Bahnhof Altona'), ('Lotsenstieg 7', 'Kapitänsweg 12'), ('22767', '22765'), ('Bootshaus Dove-Elbe', 'Bootssteg Dove-Elbe'), ('Achterdeich 40', 'Fährweg 21'), ('Achterdeich', 'Fährweg'), ('66969 412', '66969 437'), ('66969412', '66969437')],
         "name": "Seezeichen",
         "domain": "seezeichen.example",
         "theme": "#1c3354",
@@ -60,6 +61,7 @@ VARIANTEN = {
     "b": {
         "id": "b",
         "pfad": "variante-b/",
+        "ersetzen": [('Schulungsraum Altona', 'Schulungszentrum Hammerbrook'), ('Hamburg-Altona', 'Hamburg-Hammerbrook'), ('S-Bahnhof Altona', 'S-Bahnhof Hammerbrook'), ('S-Bahn bis Altona', 'S-Bahn bis Hammerbrook'), ('Lotsenstieg 7', 'Peilstraße 9'), ('22767', '20097'), ('Bootshaus Dove-Elbe', 'Steganlage Dove-Elbe'), ('Achterdeich 40', 'Schleusendeich 12'), ('Achterdeich', 'Schleusendeich'), ('66969 412', '66969 458'), ('66969412', '66969458')],
         "name": "Kurslinie",
         "domain": "kurslinie.example",
         "theme": "#1a2329",
@@ -85,6 +87,7 @@ VARIANTEN = {
     "c": {
         "id": "c",
         "pfad": "variante-c/",
+        "ersetzen": [('Schulungsraum Altona', 'Crewhaus Wilhelmsburg'), ('Hamburg-Altona', 'Hamburg-Wilhelmsburg'), ('S-Bahnhof Altona', 'S-Bahnhof Wilhelmsburg'), ('S-Bahn bis Altona', 'S-Bahn bis Wilhelmsburg'), ('Lotsenstieg 7', 'Gezeitenweg 5'), ('22767', '21107'), ('Bootshaus Dove-Elbe', 'Basis Dove-Elbe'), ('Achterdeich 40', 'Tidekai 2'), ('Achterdeich', 'Tidekai'), ('66969 412', '66969 471'), ('66969412', '66969471')],
         "name": "Luvkante",
         "domain": "luvkante.example",
         "theme": "#07294a",

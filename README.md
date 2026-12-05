@@ -10,16 +10,18 @@ Erfundene, voll klickbare Beispiel-Website einer Sportbootschule. Name, Adressen
 
 ## Gestaltungsvarianten
 
-Drei weitere erfundene Schulen auf demselben Kern (Seiten, Inhalte, Navigation, Buchung, Barrierefreiheit, SEO, Technik). Nur die Gestaltungsschicht wechselt:
+Drei weitere erfundene Schulen auf demselben Kern (Seiten, Inhalte, Buchung, Barrierefreiheit, SEO, Technik). Aufbau, Navigation, Sektionen und Gestaltung sind je Variante eigene Vorlagen (`src/layouts.py`):
 
-| Variante | Name | Charakter | Schriften | Hero | Kursauswahl | Reihenfolge Startseite |
+| Variante | Name | Idee | Navigation | Startseite | Kursübersicht | Kursseite |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | Seezeichen | klassisch | Newsreader + Source Sans 3 | mittig mit Panorama | Karten | Ausbildung, Kurse, Team zuerst |
-| B | Kurslinie | sachlich-technisch | IBM Plex Sans + Mono | geteilt, Kennzahlen darunter | Vergleichszeilen | Zahlen, Kurse, Ablauf zuerst |
-| C | Luvkante | sportlich | Barlow + Barlow Condensed | Vollbild mit Wellenkante | Bildkarten | Törns, Kurse, Stimmen zuerst |
+| A | Seezeichen | Magazin | Kopfzeile wie eine Zeitung, Rubriken darunter | Schrift zuerst, Panorama mit Bildunterschrift, Kursverzeichnis, großes Zitat | Verzeichnis je Bereich | Lesespalte mit Inhaltsverzeichnis |
+| B | Kurslinie | Werkzeug | feste dunkle Seitenleiste | nächste freie Termine statt Bild, Vergleichstabelle, Kostenrechnung | eine Vergleichstabelle | Buchungskarte rechts, Termine als Liste |
+| C | Luvkante | bildstark | Vollbild-Menü auf allen Breiten | Vollbild-Hero, drei Bildwege, Karussell, große Zahlen | Bildband je Bereich | Bild neben dem Titel, Termine als Kacheln |
 
-- Konfiguration: `src/varianten.py` (Name, Zeichen, Bausteine, Reihenfolge, Texte der Startseite).
-- Gestaltung: `src/assets/css/variante-a.css` usw. (nur Tokens und Feinschliff; die Baustein-Varianten liegen im Kern `stil.css`).
+Text auf Fotos nur bei fest gewählten Bildern (Hero, Bildwege, Bildbänder), Kontrast gemessen gegen das hellste Prozent der Bildpunkte hinter dem Text. Kursbilder wechseln, darum steht der Kurstitel daneben.
+
+- Konfiguration: `src/varianten.py` (Name, Zeichen, Farben, Schriften, erfundene Adressen); Vorlagen: `src/layouts.py`.
+- Gestaltung: `src/assets/css/variante-a.css` usw. (Tokens und die Gestaltung der eigenen Vorlagen).
 - Bauen und zusammenlegen wie auf GitHub Pages: `werkzeuge/zusammenbauen.sh docs` (braucht Node mit playwright-core in `werkzeuge/node_modules` für Icons, Vorschaubild und PDFs).
 - Prüfen: `BASE=http://localhost:8080/variante-a/ node werkzeuge/pruefen.mjs` und `node werkzeuge/varianten_pruefen.mjs http://localhost:8080/variante-a/ dist-variante-a`.
 - Fotos liegen nur einmal im Wurzelordner; die Varianten verweisen darauf.

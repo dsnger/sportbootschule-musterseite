@@ -61,7 +61,9 @@
     btn.setAttribute("aria-expanded", auf ? "true" : "false");
     if (p) p.hidden = !auf;
   };
-  var schliesseAlle = function (ausser) { toggles.forEach(function (t) { if (t !== ausser && t.classList.contains("nav-toggle")) setze(t, false); }); };
+  /* In einer festen Seitenleiste bleiben Untermenüs offen, bis man sie selbst schließt (kein Hover, kein Klick daneben) */
+  var inLeiste = function (t) { return !!t.closest("[data-seitenleiste]") && window.matchMedia("(min-width: 1220px)").matches; };
+  var schliesseAlle = function (ausser) { toggles.forEach(function (t) { if (t !== ausser && t.classList.contains("nav-toggle") && !inLeiste(t)) setze(t, false); }); };
   toggles.forEach(function (btn) {
     var li = btn.parentElement;
     btn.addEventListener("click", function () {
@@ -74,14 +76,14 @@
     li.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { ev.preventDefault(); setze(btn, false); btn.focus(); }
     });
-    li.addEventListener("focusout", function (ev) { if (ev.relatedTarget && !li.contains(ev.relatedTarget)) setze(btn, false); });
+    li.addEventListener("focusout", function (ev) { if (!inLeiste(btn) && ev.relatedTarget && !li.contains(ev.relatedTarget)) setze(btn, false); });
     var zu = null;
-    li.addEventListener("pointerenter", function (ev) { if (ev.pointerType !== "mouse") return; clearTimeout(zu); schliesseAlle(btn); if (btn.getAttribute("aria-expanded") !== "true") btn.dataset.hover = "1"; setze(btn, true); });
-    li.addEventListener("pointerleave", function (ev) { if (ev.pointerType !== "mouse") return; btn.dataset.hover = ""; zu = setTimeout(function () { setze(btn, false); }, 200); });
+    li.addEventListener("pointerenter", function (ev) { if (ev.pointerType !== "mouse" || inLeiste(btn)) return; clearTimeout(zu); schliesseAlle(btn); if (btn.getAttribute("aria-expanded") !== "true") btn.dataset.hover = "1"; setze(btn, true); });
+    li.addEventListener("pointerleave", function (ev) { if (ev.pointerType !== "mouse" || inLeiste(btn)) return; btn.dataset.hover = ""; zu = setTimeout(function () { setze(btn, false); }, 200); });
   });
   document.addEventListener("click", function (ev) { if (!ev.target.closest(".has-sub")) schliesseAlle(null); });
-  /* Mobil: Bereich der aktuellen Seite aufgeklappt zeigen */
-  $$(".mobile-toggle").forEach(function (btn) {
+  /* Mobil und in der Seitenleiste: Bereich der aktuellen Seite aufgeklappt zeigen */
+  $$(".mobile-toggle, [data-seitenleiste] .nav-toggle").forEach(function (btn) {
     var p = document.getElementById(btn.getAttribute("aria-controls"));
     if (p && p.querySelector('[aria-current="page"]')) setze(btn, true);
   });
@@ -91,7 +93,9 @@
   var roteImInhalt = $$("main .btn-primary");
   if (kopfCta && !kopfCta.hasAttribute("data-fest") && "IntersectionObserver" in window) {
     var sichtbar = new Set();
-    var kopfHoehe = ($(".site-header") || {}).offsetHeight || 72;
+    var kopf2 = $(".site-header");
+    /* Eine Seitenleiste verdeckt oben nichts; ein Kopf über die ganze Breite schon */
+    var kopfHoehe = !kopf2 ? 72 : (kopf2.getBoundingClientRect().width < window.innerWidth / 2 ? 0 : kopf2.offsetHeight);
     var io = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (en) { if (en.isIntersecting) sichtbar.add(en.target); else sichtbar.delete(en.target); });
       var leise = sichtbar.size > 0;
@@ -121,6 +125,19 @@
     };
     new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(heroActions);
     if (termine) new IntersectionObserver(function (e) { termineVisible = e[0].isIntersecting; update(); }).observe(termine);
+    /* Tastatur: ein fokussiertes Element darf nicht unter der Buchungsleiste liegen */
+    var freiLegen = function (el) {
+      if (!el || el === document.body || !bar.classList.contains("is-visible") || bar.contains(el) || !el.matches(":focus-visible")) return;
+      var q = el.getBoundingClientRect(), bq = bar.getBoundingClientRect();
+      if (q.bottom > bq.top - 8 && q.top < bq.bottom) window.scrollBy({ top: q.bottom - bq.top + 16, behavior: "auto" });
+    };
+    document.addEventListener("focusin", function (ev) {
+      var el = ev.target;
+      requestAnimationFrame(function () { freiLegen(el); });
+      setTimeout(function () { if (document.activeElement === el) freiLegen(el); }, 350);
+    });
+    bar.addEventListener("transitionend", function () { freiLegen(document.activeElement); });
+    window.addEventListener("scrollend", function () { freiLegen(document.activeElement); });
   }
 
   /* Sprungnavigation: aktiver Abschnitt */
