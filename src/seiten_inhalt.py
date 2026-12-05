@@ -7,6 +7,7 @@ from daten import (SCHULE, KURSE, SEMINARE, LERNMATERIAL, BEWERTUNGEN, TEAM, FAQ
                    PRUEF_STAND, euro, datum_kurz, datum_lang, zeitraum, kurs, BILDER, MON, d)
 from rahmen import (BASE, e, icon, bild, breadcrumb, ld_breadcrumb, org_ld, kurs_url, kurs_karte, faq_html, faq_ld,
                     cta_band, checklist, stars, status_html, naechster_termin, preis_ab, KAT_NAMEN)
+from varianten import V, text
 
 T = SCHULE["theorie"]
 P = SCHULE["praxis"]
@@ -19,41 +20,92 @@ def page_head(teile, h1, lead, extra=""):
 def quotes():
     b = SCHULE["bewertung"]
     items = "".join(f'<figure class="quote"><blockquote><p>„{e(t)}“</p></blockquote><figcaption><strong>{e(n)}</strong>{e(k)}</figcaption></figure>' for t, n, k in BEWERTUNGEN)
-    return f'''<div class="section-head section-head--row"><div><h2 id="h-stimmen">Das sagen Teilnehmende</h2>
+    return f'''<div class="section-head section-head--row"><div><h2 id="h-stimmen">{e(text("stimmen", "Das sagen Teilnehmende"))}</h2>
 <p class="rating-summary"><span class="rating-big">{b["schnitt"]}</span>{stars()}<span>von 5 Sternen aus {b["anzahl"]} Bewertungen bei Google, Stand Dezember 2026</span></p></div></div>
 <div class="quotes">{items}</div>'''
+
+
+def flaechen_wechseln(html):
+    """Abschnitte nach dem Hero wechseln zwischen weiß und Fläche, egal in welcher Reihenfolge."""
+    import re
+    teile = re.split(r'(<section class="section[^"]*")', html)
+    out, n = [teile[0]], 0
+    for i in range(1, len(teile), 2):
+        tag = teile[i]
+        if "kennzahlen-sec" in tag:
+            out.append(tag)
+        else:
+            klassen = [c for c in tag[len('<section class="'):-1].split() if c != "section--surface"]
+            if n % 2 == 0:
+                klassen.append("section--surface")
+            n += 1
+            out.append('<section class="' + " ".join(klassen) + '"')
+        out.append(teile[i + 1])
+    return "".join(out)
 
 
 # ---------------------------------------------------------------------------
 def startseite(heute):
     top = [kurs(s) for s in ("sbf-binnen-motor", "sbf-see", "sks")]
     b = SCHULE["bewertung"]
-    hero = f'''<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <h1>Bootsführerschein und Segelkurse in Hamburg</h1>
-    <p class="lead">Theorie live online oder im Schulungsraum. Praxis an der Dove-Elbe und auf der Ostsee.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="/kurse/kursfinder/">Passenden Kurs finden</a>
-      <a class="link-arrow" href="/termine/">Alle Termine und Preise {icon("arrow-right")}</a>
-    </div>
-    <ul class="trust">
+    trust = f'''<ul class="trust">
       <li>{stars()}<span>{b["schnitt"]} von 5 aus {b["anzahl"]} Google-Bewertungen</span></li>
       <li>{icon("badge-check")}<span>VDS-Mitglied und DSV-anerkannt</span></li>
       <li>{icon("anchor")}<span>Ausbildung seit {SCHULE["seit"]}</span></li>
-    </ul>
+    </ul>''' if V["trust"] else ""
+    h1 = text("h1", "Bootsführerschein und Segelkurse in Hamburg")
+    lead = text("lead", "Theorie live online oder im Schulungsraum. Praxis an der Dove-Elbe und auf der Ostsee.")
+    eyebrow = f'<p class="eyebrow">{e(V["texte"]["eyebrow"])}</p>' if V["texte"].get("eyebrow") else ""
+    aktionen = f'''<div class="actions">
+      <a class="btn btn-primary" href="/kurse/kursfinder/">Passenden Kurs finden</a>
+      <a class="link-arrow" href="/termine/">Alle Termine und Preise {icon("arrow-right")}</a>
+    </div>'''
+    if V["hero"] == "mittig":
+        hero = f'''<section class="hero hero--mittig"><div class="wrap">
+  <div class="hero-text">{eyebrow}<h1>{e(h1)}</h1><p class="lead">{e(lead)}</p>{aktionen}{trust}</div>
+  <div class="hero-media hero-media--pano">{bild("hafen-pano", "(min-width: 1264px) 1200px, 100vw", eager=True)}</div>
+</div></section>'''
+    elif V["hero"] == "vollbild":
+        hero = f'''<section class="hero hero--vollbild">
+  <div class="hero-bg">{bild("yacht-breit", "100vw", eager=True)}</div>
+  <div class="wrap hero-text">{eyebrow}<h1>{e(h1)}</h1><p class="lead">{e(lead)}</p>{aktionen}{trust}</div>
+</section>'''
+    else:
+        hero = f'''<section class="hero"><div class="wrap hero-grid">
+  <div>
+    {eyebrow}<h1>{e(h1)}</h1>
+    <p class="lead">{e(lead)}</p>
+    {aktionen}
+    {trust}
   </div>
-  <div class="hero-media">{bild("hero", "(min-width: 960px) 560px, 100vw", eager=True)}</div>
+  <div class="hero-media">{bild(V["hero_bild"], "(min-width: 960px) 560px, 100vw", eager=True)}</div>
 </div></section>'''
 
+    kennzahlen = f'''<section class="section section--tight kennzahlen-sec" aria-labelledby="h-zahlen"><div class="wrap">
+  <h2 id="h-zahlen" class="visually-hidden">Die Schule in Zahlen</h2>
+  <dl class="kennzahlen">
+    <div><dt>Ausbildung seit</dt><dd>{SCHULE["seit"]}</dd></div>
+    <div><dt>Scheine bestanden</dt><dd>über 6.000</dd></div>
+    <div><dt>Google-Bewertung</dt><dd>{b["schnitt"]} von 5</dd></div>
+    <div><dt>Prüfungen im Haus</dt><dd>März bis Oktober</dd></div>
+  </dl>
+</div></section>'''
+
+    if V["kurse"] == "zeilen":
+        kursauswahl = '<div class="compare-list">' + "".join(vergleich_zeile(k) for k in top) + "</div>"
+    elif V["kurse"] == "bildkarten":
+        kursauswahl = '<div class="grid grid-3">' + "".join(kurs_karte(k, mit_bild=True) for k in top) + "</div>"
+    else:
+        kursauswahl = '<div class="grid grid-3">' + "".join(kurs_karte(k) for k in top) + "</div>"
     kurse_sec = f'''<section class="section section--surface" aria-labelledby="h-kurse"><div class="wrap">
-  <div class="section-head section-head--row"><div><h2 id="h-kurse">Beliebte Kurse</h2>
+  <div class="section-head section-head--row"><div><h2 id="h-kurse">{e(text("kurse", "Beliebte Kurse"))}</h2>
   <p>Jeder Theoriekurs läuft am Wochenende, an Abenden oder live online. Die Praxis buchen Sie danach flexibel im Online-Kalender.</p></div>
   <a class="link-arrow" href="/kurse/">Alle 15 Kurse vergleichen {icon("arrow-right")}</a></div>
-  <div class="grid grid-3">{"".join(kurs_karte(k) for k in top)}</div>
+  {kursauswahl}
 </div></section>'''
 
     weg = f'''<section class="section" aria-labelledby="h-weg"><div class="wrap">
-  <div class="section-head"><h2 id="h-weg">In vier Schritten zum Bootsführerschein</h2>
+  <div class="section-head"><h2 id="h-weg">{e(text("weg", "In vier Schritten zum Bootsführerschein"))}</h2>
   <p>Nach sechs bis acht Wochen halten die meisten ihren Schein in der Hand.</p></div>
   <ol class="steps steps--4">
     <li><h3>Kurs wählen</h3><p>Sie buchen online einen Theorietermin. Der Kursfinder hilft bei der Wahl des Scheins.</p></li>
@@ -66,7 +118,7 @@ def startseite(heute):
     warum = f'''<section class="section section--surface" aria-labelledby="h-warum"><div class="wrap media-text">
   <div class="media">{bild("crew", "(min-width: 900px) 560px, 100vw")}</div>
   <div>
-    <h2 id="h-warum">Warum Teilnehmende bei uns lernen</h2>
+    <h2 id="h-warum">{e(text("warum", "Warum Teilnehmende bei uns lernen"))}</h2>
     <ul class="features features--1">
       <li><div class="feature-icon">{icon("laptop")}</div><h3>Theorie, wie es in Ihren Alltag passt</h3><p>Jeden Kurs bieten wir als Wochenendkurs, als Abendkurs und live online an. Verpasste Abende holen Sie kostenlos nach.</p></li>
       <li><div class="feature-icon">{icon("users")}</div><h3>Höchstens drei Personen an Bord</h3><p>Beim Segeln sitzen Sie mit höchstens zwei anderen im Boot, die Fahrstunden fahren Sie einzeln. So steuern Sie die meiste Zeit selbst.</p></li>
@@ -77,7 +129,7 @@ def startseite(heute):
 
     toern_sec = f'''<section class="section" aria-labelledby="h-toerns"><div class="wrap media-text">
   <div class="media">{bild(kurs("toern-kurz")["bild"], "(min-width: 900px) 560px, 100vw")}</div>
-  <div><h2 id="h-toerns">Mitsegeln auf Ostsee und Mittelmeer</h2>
+  <div><h2 id="h-toerns">{e(text("toerns", "Mitsegeln auf Ostsee und Mittelmeer"))}</h2>
   <p>Auf unseren Törns segeln Sie mit Skipper. Sie sammeln Seemeilen für den SKS oder genießen Urlaub an Bord.</p>
   <p>Den Kurztörn ab Heiligenhafen segeln Sie ohne Vorkenntnisse, ab {euro(kurs("toern-kurz")["preis"])}.</p>
   <p class="mb-0"><a class="link-arrow" href="/toerns/">Törns ansehen {icon("arrow-right")}</a></p></div>
@@ -88,7 +140,7 @@ def startseite(heute):
     team = "".join(f'''<li><div class="team-photo">{bild(bildkey, "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw")}</div>
 <h3>{e(n)}</h3><p class="role">{e(r)}</p></li>''' for n, bildkey, r, t, q in TEAM)
     team_sec = f'''<section class="section" aria-labelledby="h-team"><div class="wrap">
-  <div class="section-head section-head--row"><div><h2 id="h-team">Ihre Ausbilderinnen und Ausbilder</h2>
+  <div class="section-head section-head--row"><div><h2 id="h-team">{e(text("team", "Ihre Ausbilderinnen und Ausbilder"))}</h2>
   <p>Ein festes Team aus acht Lehrkräften, alle mit eigener Erfahrung auf Binnengewässern und auf See.</p></div>
   <a class="link-arrow" href="/ueber-uns/#team">Das ganze Team {icon("arrow-right")}</a></div>
   <ul class="team team--auto">{team}</ul>
@@ -111,7 +163,9 @@ def startseite(heute):
   <p class="mt-5"><a class="link-arrow" href="/kontakt/">Anfahrt und Kontakt {icon("arrow-right")}</a></p>
 </div></section>'''
 
-    inhalt = hero + kurse_sec + weg + warum + toern_sec + stimmen + team_sec + fragen + orte + cta_band()
+    bausteine = {"hero": hero, "kennzahlen": kennzahlen, "kurse": kurse_sec, "weg": weg, "warum": warum, "toerns": toern_sec,
+                 "stimmen": stimmen, "team": team_sec, "fragen": fragen, "orte": orte}
+    inhalt = flaechen_wechseln("".join(bausteine[n] for n in V["reihenfolge"])) + cta_band()
     ld = org_ld() + [{"@type": "WebSite", "name": SCHULE["langname"], "url": BASE, "inLanguage": "de-DE"}, faq_ld(FAQ_ALLGEMEIN[:5])]
     return ("/", "Bootsführerschein und Segelkurse in Hamburg | Ankerlicht",
             "Sportbootführerschein Binnen und See, Segelschein, SKS und Törns in Hamburg. Theorie live online oder vor Ort, Praxis an der Dove-Elbe. 4,9 Sterne bei Google.",

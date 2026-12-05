@@ -1,0 +1,60 @@
+/* Variante B „Kurslinie“: sachlich-technisch. Grotesk mit Mono für Zahlen und Bezeichner,
+   kühle Flächen, fast eckige Formen, feine Konturen. */
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans.woff2") format("woff2"); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #161c20;
+  --navy: #1a2329;
+  --navy-dark: #11171b;
+  --muted: #4f5a62;
+  --surface: #f1f3f4;
+  --surface-2: #e2e6e9;
+  --accent: #0b5bd3;
+  --accent-dark: #0848a8;
+  --link: #234e6d;
+  --line: #b8c1c7;
+  --ok: #1d6b45;
+  --focus: #0b5bd3;
+  --r-lg: 4px; --r-md: 3px; --r-sm: 2px;
+  --shadow: 0 1px 2px rgba(22, 28, 32, .07), 0 2px 8px rgba(22, 28, 32, .05);
+  --shadow-hover: 0 2px 4px rgba(22, 28, 32, .09), 0 8px 20px rgba(22, 28, 32, .09);
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+body { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.0625rem; }
+::selection { background: #cfe0f7; }
+
+h1, h2, h3, .h3 { font-weight: 600; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.1; }
+.brand-name { font-weight: 650; letter-spacing: -0.01em; }
+.nav-list a, .nav-toggle { font-weight: 500; }
+
+/* Mono für Bezeichner, Zahlen und Preise */
+.eyebrow, .keyfacts dt, .cmp-facts dt, .kennzahlen dt, thead th, .nav-group, .badge, .bb-label { font-family: var(--mono); font-weight: 500; font-size: .8125rem; letter-spacing: .02em; text-transform: uppercase; }
+.eyebrow { color: var(--muted); letter-spacing: .04em; }
+.price, .keyfacts .kf-price dd, .date-when, .choice-price, .summary dd, td.num, .steps li::before, .rating-big { font-family: var(--mono); font-weight: 500; letter-spacing: -0.01em; }
+.kennzahlen dd { font-weight: 600; letter-spacing: -0.01em; }
+
+.site-header { box-shadow: 0 1px 0 rgba(22, 28, 32, .1); }
+.btn { border-radius: var(--r-sm); font-weight: 600; }
+.btn-primary { box-shadow: none; }
+.btn-secondary:hover { background: #d3d9dd; }
+.chips a { border-radius: var(--r-sm); }
+
+/* Karten: Flächen, knappe Schatten, kein Sprung beim Hover */
+.card-link:hover { transform: none; }
+
+.steps li::before { border-radius: var(--r-sm); font-size: 1rem; }
+.feature-icon { border-radius: var(--r-sm); }
+.status::before { border-radius: 2px; }
+
+tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: #f7f8f9; }
+.breadcrumb li + li::before { color: #98a3aa; }
+input:hover, select:hover, textarea:hover { border-color: #8a969e; }
+.choice:has(input:checked) { background: #edf0f2; }
+
+/* Bilder kühl und zurückgenommen */
+main picture img { filter: saturate(.72) contrast(1.04); }
+
+.site-footer .brand svg rect { fill: #2c3943; }
+.fiction { color: #a3adb4; }

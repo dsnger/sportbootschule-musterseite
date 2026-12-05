@@ -1,0 +1,75 @@
+/* Variante C „Luvkante“: sportlich. Schmale, kräftige Überschriften, dunkler Kopf,
+   Signalgelb für den Haupt-Button, runde Formen, kräftige Bilder, Wellenkante. */
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-700.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+
+:root {
+  --ink: #0b1f33;
+  --navy: #07294a;
+  --navy-dark: #051d35;
+  --muted: #475a6c;
+  --surface: #eef4f9;
+  --surface-2: #dbe7f1;
+  --accent: #ffc62e;
+  --accent-dark: #f5b400;
+  --link: #0a5a9c;
+  --line: #b5c6d6;
+  --ok: #1b7a4b;
+  --focus: #0a5a9c;
+  --r-lg: 20px; --r-md: 14px; --r-sm: 10px;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+body { font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.125rem; }
+::selection { background: #ffe39a; }
+
+h1, h2, h3, .h3, .card h2, .aside-card h2, .brand-name, .rating-big, .price, .kennzahlen dd { font-family: var(--cond); letter-spacing: 0; }
+h1 { font-weight: 700; font-size: clamp(2.5rem, 1.6rem + 4.6vw, 5rem); line-height: 1; }
+.hero--vollbild h1 { hyphens: manual; -webkit-hyphens: manual; }
+.course-hero h1 { font-size: clamp(2.375rem, 1.6rem + 3vw, 3.75rem); line-height: 1.02; }
+h2 { font-weight: 700; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.05; }
+h3, .h3, .card h2, .aside-card h2 { font-weight: 600; font-size: 1.5rem; line-height: 1.15; }
+.brand-name { font-weight: 700; font-size: 1.5rem; letter-spacing: .01em; }
+.price { font-weight: 700; font-size: 1.625rem; }
+.rating-big { font-weight: 700; font-size: 3rem; }
+
+/* Haupt-Button in Signalgelb mit dunkler Schrift */
+.btn { border-radius: 999px; font-weight: 700; }
+.btn-primary { color: var(--ink); box-shadow: none; }
+.btn-primary:hover { background: var(--accent-dark); color: var(--ink); }
+.btn-secondary:hover { background: #c9dbea; }
+.status--wenig { color: #a14d00; }
+.status--wenig::before { background: #e08600; }
+
+/* Dunkler Kopf */
+.site-header { background: rgba(7, 41, 74, .98); }
+.site-header .brand { color: #fff; }
+.site-header .brand-sub { color: #b9cadb; }
+.site-header .nav-list > li > a, .site-header .nav-toggle { color: #fff; font-weight: 600; }
+.site-header .nav-toggle svg { color: #b9cadb; }
+.site-header .nav-list > li > a:hover, .site-header .nav-toggle:hover, .site-header .nav-toggle[aria-expanded="true"] { background: rgba(255, 255, 255, .1); }
+.site-header .nav-list > li > a[aria-current="page"], .site-header .nav-list > li > a.is-active, .site-header .nav-toggle.is-active { background: rgba(255, 255, 255, .16); color: #fff; }
+.site-header .menu-btn { background: rgba(255, 255, 255, .12); color: #fff; }
+.site-header .header-cta.btn-secondary { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+.site-header .header-cta.btn-secondary:hover { background: rgba(255, 255, 255, .1); }
+.site-header :focus-visible { outline-color: #ffc62e; }
+.nav-sub { border-radius: var(--r-md); }
+
+/* Wellenkante unter dem Vollbild-Hero, in der Farbe des folgenden Abschnitts */
+.hero--vollbild::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 28px; background: var(--surface);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14C20 0 40 0 60 14s40 14 60 0v14H0Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14C20 0 40 0 60 14s40 14 60 0v14H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-size: 240px 28px; mask-size: 240px 28px; }
+
+/* Gelb bleibt dem Haupt-Button vorbehalten */
+.steps li::before { font-family: var(--cond); font-size: 1.25rem; width: 40px; height: 40px; }
+.feature-icon { border-radius: 50%; }
+.choice input, .check input { accent-color: var(--navy); }
+
+/* Bilder kräftig */
+main picture img { filter: saturate(1.12) contrast(1.04); }
+
+.site-footer .brand svg rect { fill: #ffc62e; }
+.fiction { color: #a9bccd; }

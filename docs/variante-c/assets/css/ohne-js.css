@@ -1,0 +1,2 @@
+/* Ohne JavaScript: interaktive Teile ausblenden, Hinweise bleiben */
+#buchung, #b-summary, #finder-result { display: none !important; }

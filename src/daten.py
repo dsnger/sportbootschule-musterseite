@@ -802,9 +802,14 @@ BILDER = {
     "team-tarek": ("Porträt von Tarek Haddad am Strand", "Dion Martins"),
     "team-jule": ("Porträt von Jule Petersen am Wasser", "Ocho Artex Media"),
     "team-henrik": ("Porträt von Henrik Brandt an einer Hafenmole", "Levi Ari Pronk"),
+    "hafen-pano": ("Holzsteg in einem Hafen mit traditionellen Segelschiffen", "Stock Birken"),
+    "yacht-breit": ("Blick vom Deck einer Segelyacht in Schräglage auf die offene See", "Michael Held"),
 }
 BILD_GROESSEN = {k: [480, 800, 1200] for k in BILDER}
 BILD_GROESSEN["hero"] = [480, 800, 1200, 1600]
+BILD_GROESSEN["hafen-pano"] = [800, 1200, 1600, 2000]
+BILD_GROESSEN["yacht-breit"] = [800, 1200, 1600, 2000]
+BILD_FORMAT = {"hafen-pano": 9 / 21, "yacht-breit": 9 / 16}  # Höhe/Breite, sonst 3/4 (Team 5/4)
 for _k in ("team-tarek", "team-jule", "team-henrik"):
     BILD_GROESSEN[_k] = [360, 720]
 

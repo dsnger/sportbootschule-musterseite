@@ -1,3 +1,5 @@
 node_modules/
 __pycache__/
 dist/
+dist-variante-*/
+werkzeuge/node_modules

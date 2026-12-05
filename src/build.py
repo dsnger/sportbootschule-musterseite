@@ -8,13 +8,15 @@ import datetime as dt
 
 from daten import (SCHULE, KURSE, SEMINARE, LERNMATERIAL, BEWERTUNGEN, TEAM, FAQ_ALLGEMEIN, FORMATE, STATUS,
                    PRUEF_STAND, euro, datum_kurz, datum_lang, zeitraum, kurs, BILDER, d)
-from rahmen import (BASE, e, icon, bild, breadcrumb, ld_breadcrumb, org_ld, seite, rel, kurs_url, kurs_karte,
+from varianten import V
+from rahmen import (BASE, ROOT_BASE, e, icon, bild, breadcrumb, ld_breadcrumb, org_ld, seite, rel, kurs_url, kurs_karte,
                     faq_html, faq_ld, cta_band, checklist, stars, status_html, naechster_termin, preis_ab, KAT_NAMEN,
                     LOGO_MARK)
 import seiten_inhalt as S
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-DIST = os.path.join(HIER, "..", "dist")
+DIST = os.path.join(HIER, "..", "dist" + (f"-variante-{V['id']}" if V["id"] else ""))
+FOTO = re.compile(r"/assets/img/[a-z-]+-\d+\.(?:avif|webp)$")
 SEITEN = {}  # pfad -> html
 HEUTE = dt.date(2026, 12, 5)
 
@@ -236,6 +238,10 @@ def relativ(html, pfad):
     else:
         rel_ = rel
 
+    if V["id"] and pfad != "/404.html":
+        _rel = rel_
+        rel_ = lambda u, p: ("../" + _rel(u, p)) if FOTO.search(u) else _rel(u, p)
+
     def a(m):
         return f'{m.group(1)}="{rel_(m.group(2), pfad)}"'
 
@@ -251,12 +257,39 @@ def relativ(html, pfad):
     return html
 
 
+def marke(html):
+    """Name und Domain der Variante; Fotos liegen für alle Varianten im Wurzelordner."""
+    if not V["id"]:
+        return html
+    html = html.replace("Ankerlicht", V["name"]).replace("ankerlicht.example", V["domain"])
+    html = re.sub(re.escape(BASE) + r"(assets/img/[a-z-]+-\d+\.(?:avif|webp))", ROOT_BASE + r"\1", html)
+    return html
+
+
+def markenbilder():
+    """Fotos kommen aus dem Wurzelordner; das Favicon aus dem Zeichen der Variante."""
+    if not V["id"]:
+        return
+    img = os.path.join(DIST, "assets", "img")
+    for f in os.listdir(img):
+        if FOTO.search("/assets/img/" + f):
+            os.remove(os.path.join(img, f))
+    css = os.path.join(DIST, "assets", "css")
+    for f in os.listdir(css):
+        if f.startswith("variante-") and f != V["css"]:
+            os.remove(os.path.join(css, f))
+    svg = V["logo"].replace(' aria-hidden="true" focusable="false"', "")
+    with open(os.path.join(img, "favicon.svg"), "w") as fh:
+        fh.write(svg)
+    # PNG-Icons, og.jpg und die PDFs zum Herunterladen erzeugt danach werkzeuge/marke_varianten.mjs im Browser
+
+
 def schreiben():
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
     for pfad, html in SEITEN.items():
-        html = relativ(sektionen(html).replace('href="/buchen/?', 'rel="nofollow" href="/buchen/?'), pfad)
+        html = marke(relativ(sektionen(html).replace('href="/buchen/?', 'rel="nofollow" href="/buchen/?'), pfad))
         ziel = os.path.join(DIST, pfad.lstrip("/"))
         if pfad.endswith("/"):
             ziel = os.path.join(ziel, "index.html")
@@ -264,7 +297,8 @@ def schreiben():
         with open(ziel, "w", encoding="utf-8") as fh:
             fh.write(html)
     shutil.copytree(os.path.join(HIER, "assets"), os.path.join(DIST, "assets"))
-    for f in os.listdir(os.path.join(HIER, "statisch")):
+    markenbilder()
+    for f in ([] if V["id"] else os.listdir(os.path.join(HIER, "statisch"))):
         src = os.path.join(HIER, "statisch", f)
         if os.path.isfile(src):
             shutil.copy(src, os.path.join(DIST, f))
@@ -278,8 +312,9 @@ def schreiben():
     sm.append("</urlset>")
     with open(os.path.join(DIST, "sitemap.xml"), "w") as fh:
         fh.write("\n".join(sm) + "\n")
-    with open(os.path.join(DIST, "robots.txt"), "w") as fh:
-        fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
+    if not V["id"]:
+        with open(os.path.join(DIST, "robots.txt"), "w") as fh:
+            fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\nSitemap: {BASE}variante-a/sitemap.xml\nSitemap: {BASE}variante-b/sitemap.xml\nSitemap: {BASE}variante-c/sitemap.xml\n")
     print(len(SEITEN), "Seiten geschrieben")
 
 

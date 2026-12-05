@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dsnger.github.io/sportbootschule-musterseite/sitemap.xml
+Sitemap: https://dsnger.github.io/sportbootschule-musterseite/variante-a/sitemap.xml
+Sitemap: https://dsnger.github.io/sportbootschule-musterseite/variante-b/sitemap.xml
+Sitemap: https://dsnger.github.io/sportbootschule-musterseite/variante-c/sitemap.xml

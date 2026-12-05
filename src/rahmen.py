@@ -4,11 +4,13 @@ import html
 import json
 import posixpath
 
-from daten import SCHULE, BILDER, BILD_GROESSEN, euro, KURSE, STATUS, FORMATE, datum_kurz, zeitraum
+from daten import SCHULE, BILDER, BILD_GROESSEN, BILD_FORMAT, euro, KURSE, STATUS, FORMATE, datum_kurz, zeitraum
 from icons import ICONS
+from varianten import V
 
-BASE = "https://dsnger.github.io/sportbootschule-musterseite/"
-VERSION = "20261205"
+ROOT_BASE = "https://dsnger.github.io/sportbootschule-musterseite/"
+BASE = ROOT_BASE + V["pfad"]
+VERSION = "20261205-2"
 
 NAV = [
     ("/kurse/", "Kurse"),
@@ -38,11 +40,7 @@ def icon(name, cls=""):
             f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONS[name]}</svg>')
 
 
-LOGO_MARK = ('<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
-             '<rect width="40" height="40" rx="10" fill="#163a52"/>'
-             '<path d="M20 15v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
-             '<path d="M9 30.5c3.7 2.6 7.3 2.6 11 0s7.3-2.6 11 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
-             '<circle cx="20" cy="9.5" r="3.5" fill="#f6a161"/></svg>')
+LOGO_MARK = V["logo"]
 
 
 def kurs_url(k):
@@ -76,7 +74,7 @@ def bild(key, sizes, cls="", eager=False, alt=None):
         alt = BILDER[key][0]
     ws = BILD_GROESSEN[key]
     gross = ws[-1]
-    hoehe = round(gross * (5 / 4 if key.startswith("team") else 3 / 4))
+    hoehe = round(gross * BILD_FORMAT.get(key, 5 / 4 if key.startswith("team") else 3 / 4))
     avif = ", ".join(f"/assets/img/{key}-{w}.avif {w}w" for w in ws)
     webp = ", ".join(f"/assets/img/{key}-{w}.webp {w}w" for w in ws)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -172,12 +170,12 @@ def kopf(pfad, titel, meta, ld=None, extra_head=""):
 <meta property="og:description" content="{e(meta)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE}assets/img/og.jpg">
-<meta name="theme-color" content="#163a52">
+<meta name="theme-color" content="{V['theme']}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/stil.css?v={VERSION}">
+{"".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in V["fonts"][:2])}
+<link rel="stylesheet" href="/assets/css/stil.css?v={VERSION}">{f'<link rel="stylesheet" href="/assets/css/{V["css"]}?v={VERSION}">' if V["css"] else ""}
 <noscript><link rel="stylesheet" href="/assets/css/ohne-js.css?v={VERSION}"></noscript>
 {extra_head}{ld_html}
 </head>
@@ -237,7 +235,7 @@ def header(pfad):
     nav = "".join(nav)
     marke = (f'<a class="brand" href="/">{LOGO_MARK}<span class="brand-text"><span class="brand-name">Ankerlicht</span>'
              f'<span class="brand-sub">Segel- und Motorbootschule Hamburg</span></span></a>')
-    return f'''<body>
+    return f'''<body{f' class="v-{V["id"]}"' if V['id'] else ''}>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="site-header" id="kopf">
   <div class="wrap header-inner">

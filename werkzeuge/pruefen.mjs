@@ -1,7 +1,7 @@
 // Crawlt alle Seiten: Konsolenfehler, kaputte interne Links, axe, Screenshots
 import { chromium } from 'playwright-core';
 import fs from 'fs';
-const BASE = 'http://localhost:8080/';
+const BASE = process.env.BASE || 'http://localhost:8080/';
 const axe = fs.readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const shots = process.argv.includes('--shots');
 const only = process.argv.find(a => a.startsWith('--nur='))?.slice(6);

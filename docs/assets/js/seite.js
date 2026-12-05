@@ -89,7 +89,7 @@
   /* Kopf-Button: nur ein roter Haupt-Button im Blick. Ist ein roter Button im Inhalt sichtbar, tritt der Kopf-Button zurück. */
   var kopfCta = $(".site-header .header-cta");
   var roteImInhalt = $$("main .btn-primary");
-  if (kopfCta && !kopfCta.hasAttribute("data-fest") && roteImInhalt.length && "IntersectionObserver" in window) {
+  if (kopfCta && !kopfCta.hasAttribute("data-fest") && "IntersectionObserver" in window) {
     var sichtbar = new Set();
     var kopfHoehe = ($(".site-header") || {}).offsetHeight || 72;
     var io = new IntersectionObserver(function (eintraege) {
@@ -99,6 +99,12 @@
       kopfCta.classList.toggle("btn-secondary", leise);
     }, { rootMargin: "-" + kopfHoehe + "px 0px 0px 0px" });
     roteImInhalt.forEach(function (b) { io.observe(b); });
+    /* Später eingefügte Haupt-Buttons (z. B. Ergebnis im Kursfinder) ebenfalls beobachten */
+    if ("MutationObserver" in window) {
+      new MutationObserver(function () {
+        $$("main .btn-primary").forEach(function (b) { if (roteImInhalt.indexOf(b) < 0) { roteImInhalt.push(b); io.observe(b); } });
+      }).observe($("main"), { childList: true, subtree: true });
+    }
   }
 
   /* Buchungsleiste auf Kursseiten (nur Handy) */
