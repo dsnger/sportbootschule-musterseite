@@ -184,24 +184,57 @@ def kopf(pfad, titel, meta, ld=None, extra_head=""):
 '''
 
 
+UNTERMENUE = {
+    "/kurse/": {"alle": "Alle Kurse ansehen", "gruppen": [
+        ("Führerscheine", [("/kurse/sbf-binnen-motor/", "SBF Binnen Motor"), ("/kurse/sbf-binnen-segel/", "SBF Binnen Segeln"), ("/kurse/sbf-see/", "SBF See"), ("/kurse/sbf-kombi/", "Kombi SBF See und Binnen"), ("/kurse/sks/", "SKS"), ("/kurse/sss/", "SSS")]),
+        ("Funk und Praxis", [("/kurse/funk/", "Funk SRC und UBI"), ("/kurse/fkn/", "FKN Pyroschein"), ("/kurse/motorboot-praxis/", "Motorboot-Praxistraining"), ("/kurse/seminare/", "Seminare")]),
+        ("Segeln und Gruppen", [("/kurse/segelgrundkurs/", "Grundkurs Segeln"), ("/kurse/jugend/", "Kinder- und Jugendsegeln"), ("/firmen-und-gruppen/", "Firmen und Gruppen"), ("/kurse/kursfinder/", "Kursfinder: Welcher Kurs passt?")]),
+    ]},
+    "/toerns/": {"alle": "Alle Törns ansehen", "gruppen": [
+        (None, [("/toerns/toern-kurz/", "Kurztörn Ostsee"), ("/toerns/toern-ausbildung/", "Ausbildungstörn SKS"), ("/toerns/toern-urlaub/", "Urlaubstörns"), ("/toerns/skippertraining/", "Skippertraining")]),
+    ]},
+    "/wissen/": {"alle": "Alle Themen ansehen", "gruppen": [
+        (None, [("/wissen/einstieg/", "Segeln lernen für Anfänger"), ("/wissen/fuehrerscheine/", "Führerscheine im Vergleich"), ("/wissen/pruefung/", "Die Prüfung"), ("/wissen/seemannsknoten/", "Seemannsknoten"), ("/wissen/faq/", "Häufige Fragen"), ("/wissen/downloads/", "Downloads")]),
+    ]},
+    "/ueber-uns/": {"alle": None, "gruppen": [
+        (None, [("/ueber-uns/", "Die Schule"), ("/ueber-uns/#team", "Unser Team"), ("/bootsverleih/", "Bootsverleih"), ("/gutscheine/", "Gutscheine"), ("/lernmaterial/", "Lernmaterial")]),
+    ]},
+}
+
+
 def header(pfad):
-    def aktiv(href):
-        if href == pfad:
-            return ' aria-current="page"'
-        if pfad.startswith(href) and href != "/":
-            return ' class="is-active"'
-        return ""
-    nav = "".join(f'<li><a href="{h}"{aktiv(h)}>{e(n)}</a></li>' for h, n in NAV)
-    sub = {
-        "/kurse/": [("/kurse/sbf-binnen-motor/", "SBF Binnen Motor"), ("/kurse/sbf-binnen-segel/", "SBF Binnen Segeln"), ("/kurse/sbf-see/", "SBF See"), ("/kurse/sks/", "SKS"), ("/kurse/funk/", "Funk SRC und UBI"), ("/kurse/kursfinder/", "Kursfinder")],
-    }
-    mob = []
-    for h, n in NAV:
-        cur = ' aria-current="page"' if h == pfad else ""
-        s = ""
-        if h in sub:
-            s = '<ul class="mobile-nav-sub">' + "".join(f'<li><a href="{sh}">{e(sn)}</a></li>' for sh, sn in sub[h]) + "</ul>"
-        mob.append(f'<li><a href="{h}"{cur}>{e(n)}</a>{s}</li>')
+    def cur(href):
+        return ' aria-current="page"' if href == pfad else ""
+
+    def in_bereich(h):
+        if pfad == h or (h != "/" and pfad.startswith(h)):
+            return True
+        return any(sh.split("#")[0] == pfad for _, l in UNTERMENUE.get(h, {}).get("gruppen", []) for sh, _ in l)
+
+    def panel(h, n, sid, mobil=False):
+        m = UNTERMENUE[h]
+        spalten = []
+        for gi, (gt, links) in enumerate(m["gruppen"]):
+            gid = f"{sid}-g{gi}"
+            kopf = f'<p class="nav-group" id="{gid}">{e(gt)}</p>' if gt else ""
+            lab = f' aria-labelledby="{gid}"' if gt else ""
+            spalten.append(f'<div>{kopf}<ul{lab}>' + "".join(f'<li><a href="{sh}"{cur(sh)}>{e(sn)}</a></li>' for sh, sn in links) + "</ul></div>")
+        alle = f'<a class="nav-all" href="{h}"{cur(h)}>{e(m["alle"])} {icon("arrow-right")}</a>' if m["alle"] else ""
+        breit = " nav-sub--wide" if len(m["gruppen"]) > 1 else ""
+        return f'<div class="nav-sub{breit}" id="{sid}" hidden><div class="nav-cols">{"".join(spalten)}</div>{alle}</div>'
+
+    nav, mob = [], []
+    for i, (h, n) in enumerate(NAV):
+        aktiv = in_bereich(h)
+        if h in UNTERMENUE:
+            kl = ' is-active' if aktiv else ''
+            nav.append(f'<li class="has-sub"><button class="nav-toggle{kl}" type="button" aria-expanded="false" aria-controls="sub-{i}">{e(n)}{icon("chevron-down")}</button>{panel(h, n, f"sub-{i}")}</li>')
+            mob.append(f'<li class="has-sub"><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="msub-{i}">{e(n)}{icon("chevron-down")}</button>{panel(h, n, f"msub-{i}", True)}</li>')
+        else:
+            kl = ' class="is-active"' if aktiv and h != pfad else ''
+            nav.append(f'<li><a href="{h}"{cur(h)}{kl}>{e(n)}</a></li>')
+            mob.append(f'<li><a href="{h}"{cur(h)}>{e(n)}</a></li>')
+    nav = "".join(nav)
     marke = (f'<a class="brand" href="/">{LOGO_MARK}<span class="brand-text"><span class="brand-name">Ankerlicht</span>'
              f'<span class="brand-sub">Segel- und Motorbootschule Hamburg</span></span></a>')
     return f'''<body>
@@ -210,7 +243,7 @@ def header(pfad):
   <div class="wrap header-inner">
     {marke}
     <nav class="nav" aria-label="Hauptmenü"><ul class="nav-list">{nav}</ul></nav>
-    <a class="btn btn-secondary btn-small header-cta" href="/buchen/">Kurs buchen</a>
+    <a class="btn btn-primary btn-small header-cta" href="/buchen/">Kurs buchen</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobilmenue">{icon("menu")}<span>Menü</span></button>
   </div>
 </header>

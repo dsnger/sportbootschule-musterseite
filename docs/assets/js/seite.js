@@ -27,7 +27,7 @@
   var opener = $(".site-header .menu-btn");
   if (menu && opener) {
     var lastFocus = null;
-    var focusables = function () { return $$("a[href], button:not([disabled])", menu).filter(function (el) { return el.tabIndex !== -1; }); };
+    var focusables = function () { return $$("a[href], button:not([disabled])", menu).filter(function (el) { return el.tabIndex !== -1 && el.getClientRects().length > 0; }); };
     var close = function () {
       menu.hidden = true; menu.classList.remove("is-open");
       opener.setAttribute("aria-expanded", "false");
@@ -51,8 +51,40 @@
       else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
     });
     menu.addEventListener("click", function (ev) { var a = ev.target.closest("a[href^='#']"); if (a) close(); });
-    window.matchMedia("(min-width: 1100px)").addEventListener("change", function (m) { if (m.matches && !menu.hidden) close(); });
+    window.matchMedia("(min-width: 1220px)").addEventListener("change", function (m) { if (m.matches && !menu.hidden) close(); });
   }
+
+  /* Untermenüs: Disclosure-Muster. Klick und Tastatur öffnen, Escape schließt, Hover nur mit Maus */
+  var toggles = $$(".nav-toggle, .mobile-toggle");
+  var setze = function (btn, auf) {
+    var p = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.setAttribute("aria-expanded", auf ? "true" : "false");
+    if (p) p.hidden = !auf;
+  };
+  var schliesseAlle = function (ausser) { toggles.forEach(function (t) { if (t !== ausser && t.classList.contains("nav-toggle")) setze(t, false); }); };
+  toggles.forEach(function (btn) {
+    var li = btn.parentElement;
+    btn.addEventListener("click", function () {
+      if (btn.dataset.hover) { btn.dataset.hover = ""; setze(btn, true); return; }
+      var auf = btn.getAttribute("aria-expanded") !== "true";
+      if (btn.classList.contains("nav-toggle")) schliesseAlle(btn);
+      setze(btn, auf);
+    });
+    if (!btn.classList.contains("nav-toggle")) return;
+    li.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { ev.preventDefault(); setze(btn, false); btn.focus(); }
+    });
+    li.addEventListener("focusout", function (ev) { if (ev.relatedTarget && !li.contains(ev.relatedTarget)) setze(btn, false); });
+    var zu = null;
+    li.addEventListener("pointerenter", function (ev) { if (ev.pointerType !== "mouse") return; clearTimeout(zu); schliesseAlle(btn); if (btn.getAttribute("aria-expanded") !== "true") btn.dataset.hover = "1"; setze(btn, true); });
+    li.addEventListener("pointerleave", function (ev) { if (ev.pointerType !== "mouse") return; btn.dataset.hover = ""; zu = setTimeout(function () { setze(btn, false); }, 200); });
+  });
+  document.addEventListener("click", function (ev) { if (!ev.target.closest(".has-sub")) schliesseAlle(null); });
+  /* Mobil: Bereich der aktuellen Seite aufgeklappt zeigen */
+  $$(".mobile-toggle").forEach(function (btn) {
+    var p = document.getElementById(btn.getAttribute("aria-controls"));
+    if (p && p.querySelector('[aria-current="page"]')) setze(btn, true);
+  });
 
   /* Buchungsleiste auf Kursseiten (nur Handy) */
   var bar = $("#book-bar"), heroActions = $("#hero-actions");

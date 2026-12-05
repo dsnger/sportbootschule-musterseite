@@ -90,7 +90,7 @@ def startseite(heute):
     team_sec = f'''<section class="section" aria-labelledby="h-team"><div class="wrap">
   <div class="section-head section-head--row"><div><h2 id="h-team">Ihre Ausbilderinnen und Ausbilder</h2>
   <p>Ein festes Team aus acht Lehrkräften, alle mit eigener Erfahrung auf Binnengewässern und auf See.</p></div>
-  <a class="link-arrow" href="/ueber-uns/team/">Das ganze Team {icon("arrow-right")}</a></div>
+  <a class="link-arrow" href="/ueber-uns/#team">Das ganze Team {icon("arrow-right")}</a></div>
   <ul class="team team--auto">{team}</ul>
 </div></section>'''
 
@@ -625,6 +625,7 @@ def wissen_downloads(heute):
 # ---------------------------------------------------------------------------
 def ueber_uns(heute):
     teile = [("/ueber-uns/", "Über uns")]
+    team_liste = "".join(f'''<li><div class="team-photo">{bild(b, "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw")}</div><h3>{e(n)}</h3><p class="role">{e(r)}</p><p>{e(t)}</p><p class="small muted">{e(q)}</p></li>''' for n, b, r, t, q in TEAM)
     inhalt = page_head(teile, "Über Ankerlicht", f"Seit {SCHULE['seit']} bilden wir in Hamburg Bootsfahrerinnen und Bootsfahrer aus. Über 6.000 Menschen haben bei uns ihren Schein gemacht.") + f'''
 <section class="section section--tight"><div class="wrap media-text">
   <div class="media">{bild("hafen", "(min-width: 900px) 560px, 100vw")}</div>
@@ -641,23 +642,16 @@ def ueber_uns(heute):
   </ul>
 </div></section>
 <section class="section"><div class="wrap">{quotes()}</div></section>
-<section class="section section--surface"><div class="wrap split">
-  <div><h2>Das Team</h2><p>Acht Lehrkräfte, die Schulleiterin eingeschlossen, und zwei Kolleginnen im Büro.</p><p><a class="link-arrow" href="/ueber-uns/team/">Team kennenlernen {icon("arrow-right")}</a></p></div>
-  <div><h2>Lehrkraft werden</h2><p>Sie haben den SKS und unterrichten gern? Für die Saison 2027 suchen wir Verstärkung für Praxis und Jugendkurse.</p><p><a class="link-arrow" href="/kontakt/?thema=bewerbung">Jetzt bewerben {icon("arrow-right")}</a></p></div>
+<section class="section section--surface" aria-labelledby="team"><div class="wrap">
+  <div class="section-head"><h2 id="team">Unser Team</h2><p>Mit diesen Menschen lernen Sie im Schulungsraum, auf der Elbe und auf der Ostsee.</p></div>
+  <ul class="team team--auto">{team_liste}</ul>
+  <p class="mt-6 muted">Dazu kommen fünf Lehrkräfte für Praxis und Jugendkurse. Im Büro beantworten zwei Kolleginnen Ihre Fragen zu Buchung und Prüfung.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="prose"><h2>Lehrkraft werden</h2><p>Sie haben den SKS und unterrichten gern? Für die Saison 2027 suchen wir Verstärkung für Praxis und Jugendkurse.</p><p class="mb-0"><a class="link-arrow" href="/kontakt/?thema=bewerbung">Jetzt bewerben {icon("arrow-right")}</a></p></div>
 </div></section>''' + cta_band()
     return ("/ueber-uns/", "Über uns: Segel- und Motorbootschule seit 2004 | Ankerlicht",
             "Ankerlicht bildet seit 2004 in Hamburg Bootsfahrerinnen und Bootsfahrer aus: VDS-Mitglied, DSV-anerkannt, 4,9 Sterne aus 214 Google-Bewertungen.",
-            inhalt, [ld_breadcrumb(teile)])
-
-
-def team(heute):
-    teile = [("/ueber-uns/", "Über uns"), ("/ueber-uns/team/", "Team")]
-    li = "".join(f'''<li><div class="team-photo">{bild(b, "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw")}</div><h2 class="h3">{e(n)}</h2><p class="role">{e(r)}</p><p>{e(t)}</p><p class="small muted">{e(q)}</p></li>''' for n, b, r, t, q in TEAM)
-    inhalt = page_head(teile, "Unser Team", "Mit diesen Menschen lernen Sie im Schulungsraum, auf der Elbe und auf der Ostsee.") + f'''
-<section class="section section--tight"><div class="wrap"><ul class="team team--auto">{li}</ul>
-<p class="mt-6 muted">Dazu kommen fünf Lehrkräfte für Praxis und Jugendkurse. Im Büro beantworten zwei Kolleginnen Ihre Fragen zu Buchung und Prüfung.</p></div></section>''' + cta_band()
-    return ("/ueber-uns/team/", "Team: Ausbilderinnen und Ausbilder | Ankerlicht Hamburg",
-            "Lernen Sie die Lehrkräfte von Ankerlicht kennen: erfahrene Skipper, Segellehrerinnen und ein ehemaliger Binnenschiffer.",
             inhalt, [ld_breadcrumb(teile)])
 
 
@@ -786,6 +780,6 @@ def alle(heute):
     res = [startseite(heute), kurse_uebersicht(heute), kursfinder(heute), seminare(heute), termine_seite(heute), toerns(heute),
            buchen(heute), gutscheine(heute), bootsverleih(heute), lernmaterial(heute), firmen(heute), wissen_hub(heute),
            wissen_einstieg(heute), wissen_fuehrerscheine(heute), wissen_pruefung(heute), wissen_knoten(heute), wissen_faq(heute),
-           wissen_downloads(heute), ueber_uns(heute), team(heute), kontakt(heute), nicht_gefunden(heute)]
+           wissen_downloads(heute), ueber_uns(heute), kontakt(heute), nicht_gefunden(heute)]
     res += rechtliches(heute)
     return res
