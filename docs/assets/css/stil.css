@@ -156,7 +156,7 @@ strong { font-weight: 650; }
 .trust { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s5) 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .9375rem; }
 .trust li { margin: 0; display: inline-flex; align-items: center; gap: var(--s2); }
 .trust svg { width: 18px; height: 18px; color: var(--navy); flex-shrink: 0; }
-.stars { display: inline-flex; gap: 2px; color: #a66300; }
+.stars { display: inline-flex; gap: 2px; color: var(--navy); }
 .stars svg { width: 16px; height: 16px; }
 
 /* Page head (Unterseiten) */
@@ -212,7 +212,7 @@ strong { font-weight: 650; }
 
 /* Vorteile mit Icon */
 .features { display: grid; gap: var(--s6) var(--s5); list-style: none; padding: 0; margin: 0; }
-@media (min-width: 768px) { .features { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px) { .features:not(.features--1) { grid-template-columns: repeat(3, 1fr); } }
 .features li { margin: 0; }
 .feature-icon { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); color: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: var(--s4); }
 .feature-icon svg { width: 22px; height: 22px; }
@@ -359,7 +359,7 @@ textarea { min-height: 140px; resize: vertical; }
 select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23163a52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; padding-right: 44px; }
 input:hover, select:hover, textarea:hover { border-color: #8fa3b1; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
-[aria-invalid="true"] { border-color: #b42318 !important; }
+:is(input, select, textarea)[aria-invalid="true"], :is(input, select, textarea)[aria-invalid="true"]:hover { border-color: #b42318; }
 .error { color: #b42318; font-size: .9375rem; font-weight: 560; margin: 0; display: flex; gap: var(--s2); align-items: flex-start; }
 .error[hidden] { display: none; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -454,7 +454,7 @@ legend { padding: 0; margin-bottom: var(--s3); }
 .social a { width: 44px; height: 44px; border-radius: 10px; background: rgba(255, 255, 255, .08); display: inline-flex; align-items: center; justify-content: center; }
 .social a:hover { background: rgba(255, 255, 255, .16); }
 .social svg { width: 20px; height: 20px; }
-.footer-bottom { margin-top: var(--s7); padding-top: var(--s5); box-shadow: 0 -1px 0 rgba(255, 255, 255, .12); display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); justify-content: space-between; font-size: .9375rem; }
+.footer-bottom { margin-top: var(--s7); padding-top: var(--s5); display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); justify-content: space-between; font-size: .9375rem; }
 .footer-bottom ul { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
 .fiction { font-size: .875rem; color: #a9bac6; margin: var(--s4) 0 0; }
 
@@ -497,7 +497,6 @@ legend { padding: 0; margin-bottom: var(--s3); }
 .facts-list { list-style: none; padding: 0; margin: 0 0 var(--s4); display: grid; gap: var(--s2); color: var(--muted); }
 .facts-list li { display: flex; gap: var(--s2); align-items: flex-start; }
 .facts-list svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: calc((1.6em - 18px) / 2); }
-.features--1 { grid-template-columns: 1fr !important; }
 .team--auto { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .field-label { display: block; font-weight: 620; margin-bottom: var(--s2); }
 .course-hero-grid > *, .date-main, .split > *, .media-text > * { min-width: 0; }
@@ -598,3 +597,11 @@ a.brand, a.brand:is(:hover, :active), .site-footer a.brand:is(:hover, :active) {
 /* Kopf-Button in Ruhestellung: Kontur statt Fläche, damit er nicht wie der aktive Menüpunkt aussieht */
 .site-header .header-cta.btn-secondary { background: var(--white); color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
 .site-header .header-cta.btn-secondary:hover { background: var(--surface); }
+
+/* Untermenü wächst aus seinem Knopf (nur Bewegung bei erlaubter Animation) */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-list .nav-sub:not([hidden]) { animation: nav-auf .16s ease-out; transform-origin: top center; }
+  .nav-list .nav-sub--wide:not([hidden]) { animation-name: nav-auf-breit; }
+}
+@keyframes nav-auf { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes nav-auf-breit { from { opacity: 0; transform: translateX(-35%) translateY(-4px) scale(.98); } to { opacity: 1; transform: translateX(-35%); } }

@@ -79,7 +79,7 @@ def startseite(heute):
   <div class="media">{bild(kurs("toern-kurz")["bild"], "(min-width: 900px) 560px, 100vw")}</div>
   <div><h2 id="h-toerns">Mitsegeln auf Ostsee und Mittelmeer</h2>
   <p>Auf unseren Törns segeln Sie mit Skipper. Sie sammeln Seemeilen für den SKS oder genießen Urlaub an Bord.</p>
-  <p>Vom Kurztörn ab Heiligenhafen bis zur Woche in der Dänischen Südsee, ohne Vorkenntnisse ab {euro(kurs("toern-kurz")["preis"])}.</p>
+  <p>Den Kurztörn ab Heiligenhafen segeln Sie ohne Vorkenntnisse, ab {euro(kurs("toern-kurz")["preis"])}.</p>
   <p class="mb-0"><a class="link-arrow" href="/toerns/">Törns ansehen {icon("arrow-right")}</a></p></div>
 </div></section>'''
 
@@ -276,7 +276,7 @@ def termine_seite(heute):
 def toerns(heute):
     ks = [k for k in KURSE if k["kat"] == "toern"]
     inhalt = page_head([("/toerns/", "Törns")], "Törns und Mitsegeln auf Ostsee und Mittelmeer",
-                       "Mit Skipper an Bord, ohne Vorkenntnisse oder als Ausbildung für den SKS. Unsere Yacht liegt in Heiligenhafen, eine gute Autostunde von Hamburg.") + f'''
+                       "Mit Skipper an Bord, ohne Vorkenntnisse oder als Ausbildung für den SKS. Sie steigen in Heiligenhafen an Bord, eine gute Autostunde von Hamburg.") + f'''
 <section class="section section--tight"><div class="wrap"><div class="grid grid-2">{"".join(kurs_karte(k, mit_bild=True, sizes="(min-width: 640px) 50vw, 100vw", hl="h2") for k in ks)}</div></div></section>
 <section class="section section--surface" aria-labelledby="h-yacht"><div class="wrap media-text">
   <div class="media">{bild("yacht", "(min-width: 900px) 560px, 100vw")}</div>
@@ -327,7 +327,7 @@ def buchen(heute):
         gruppen.append(f'<optgroup label="{e(g)}">{opts}</optgroup>')
 
     inhalt = f'''<section class="page-head"><div class="wrap">{breadcrumb([("/buchen/", "Kurs buchen")])}<h1>Kurs buchen</h1>
-<p class="lead">Vier kurze Schritte. Bezahlen müssen Sie erst nach der Buchungsbestätigung per E-Mail.</p></div></section>
+<p class="lead">Sie buchen in vier kurzen Schritten. Bezahlen müssen Sie erst nach der Buchungsbestätigung per E-Mail.</p></div></section>
 <section class="section section--tight" aria-label="Buchung"><div class="wrap booking">
 <div>
   <ol class="progress" id="progress" aria-label="Fortschritt der Buchung">

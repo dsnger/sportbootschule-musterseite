@@ -342,7 +342,7 @@ KURSE = [
         "pruefung": None,
         "pruefung_hinweis": "Die Gebühr berechnet der Prüfungsausschuss des DSV je nach Prüfungsteilen. Wir nennen Sie Ihnen vor der Anmeldung.",
         "darf": [
-            "Yachten in Gewässern bis 30 Seemeilen vor der Küste führen, etwa für Überfahrten in der Nordsee",
+            "Yachten bis 30 Seemeilen vor der Küste führen, etwa für Überfahrten in der Nordsee",
             "bei Vercharterern im Mittelmeer als erfahrener Skipper auftreten",
             "später den Sporthochseeschifferschein (SHS) für weltweite Fahrt anstreben",
         ],
@@ -395,7 +395,7 @@ KURSE = [
         "extras": [("UBI zusätzlich zum SRC", 60), ("LRC (Langstreckenfunk) zusätzlich", 249)],
         "unterlagen": False,
         "faq": [
-            ("Brauche ich für den UBI den SRC?", "Nein. Mit beiden Kursen legen Sie für den UBI nur eine kürzere Prüfung ab. Das spart Gebühren."),
+            ("Brauche ich für den UBI den SRC?", "Nein. Mit beiden Kursen legen Sie für den UBI nur eine kürzere Prüfung ab. So sparen Sie Gebühren."),
             ("Was ist das LRC?", "Das Langstreckenfunkzeugnis brauchen Sie für Kurzwelle und Satellitenfunk auf Langfahrt. Wir bieten es als Aufbautag an."),
             ("Muss ich gut Englisch sprechen?", "Nein. Sie lernen feste Standardsätze. Den englischen Prüfungstext üben wir im Kurs mehrfach."),
         ],

@@ -243,7 +243,7 @@ def header(pfad):
   <div class="wrap header-inner">
     {marke}
     <nav class="nav" aria-label="Hauptmenü"><ul class="nav-list">{nav}</ul></nav>
-    <a class="btn btn-primary btn-small header-cta" href="/buchen/">Kurs buchen</a>
+    {'<a class="btn btn-secondary btn-small header-cta" href="/buchen/" aria-current="page" data-fest>Kurs buchen</a>' if pfad == "/buchen/" else '<a class="btn btn-primary btn-small header-cta" href="/buchen/">Kurs buchen</a>'}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobilmenue">{icon("menu")}<span>Menü</span></button>
   </div>
 </header>

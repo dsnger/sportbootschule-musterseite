@@ -104,7 +104,7 @@ def kursseite(k):
   <div class="date-side"><span class="price small">{euro(preis)}</span>{status_html(t["status"])}{knopf}</div>
 </li>''')
     if k["kat"] == "toern":
-        termin_text = "Wählen Sie Ihren Törn. Jeder Termin ist eine Woche oder ein Wochenende an Bord, An- und Abreise wie angegeben."
+        termin_text = "Wählen Sie Ihren Törn. An- und Abreise sehen Sie bei jedem Termin."
     elif k["kat"] == "fuehrerschein" and k["slug"] != "sss":
         termin_text = "Hier wählen Sie Ihren Theorietermin. Die Fahrstunden legen Sie danach selbst im Online-Kalender fest."
     else:

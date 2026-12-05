@@ -89,7 +89,7 @@
   /* Kopf-Button: nur ein roter Haupt-Button im Blick. Ist ein roter Button im Inhalt sichtbar, tritt der Kopf-Button zurück. */
   var kopfCta = $(".site-header .header-cta");
   var roteImInhalt = $$("main .btn-primary");
-  if (kopfCta && roteImInhalt.length && "IntersectionObserver" in window) {
+  if (kopfCta && !kopfCta.hasAttribute("data-fest") && roteImInhalt.length && "IntersectionObserver" in window) {
     var sichtbar = new Set();
     var kopfHoehe = ($(".site-header") || {}).offsetHeight || 72;
     var io = new IntersectionObserver(function (eintraege) {
