@@ -31,18 +31,18 @@ GRUND = {
 }
 
 VARIANTEN = {
-    # A: klassisch. Serifen-Überschriften, warme Flächen, kleine Radien, Hero mittig mit Panoramabild.
+    # A: hanseatisch. Marineblau, Weiß, Signalrot; Jost und DM Sans; Karten über großen Bildern.
     "a": {
         "id": "a",
         "pfad": "variante-a/",
         "ersetzen": [('Schulungsraum Altona', 'Lehrsaal Ottensen'), ('Hamburg-Altona', 'Hamburg-Ottensen'), ('S-Bahnhof Altona', 'Bahnhof Altona'), ('Lotsenstieg 7', 'Kapitänsweg 12'), ('22767', '22765'), ('Bootshaus Dove-Elbe', 'Bootssteg Dove-Elbe'), ('Achterdeich 40', 'Fährweg 21'), ('Achterdeich', 'Fährweg'), ('66969 412', '66969 437'), ('66969412', '66969437')],
         "name": "Seezeichen",
         "domain": "seezeichen.example",
-        "theme": "#1c3354",
+        "theme": "#13294b",
         "css": "variante-a.css",
-        "fonts": ["newsreader.woff2", "source-sans-3.woff2"],
+        "fonts": ["jost.woff2", "dm-sans.woff2"],
         "logo": ('<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
-                 '<circle cx="20" cy="20" r="20" fill="#1c3354"/>'
+                 '<circle cx="20" cy="20" r="20" fill="#13294b"/>'
                  '<path d="M20 7.5 26 17.5H14Z" fill="#fff"/><path d="M20 19 26 29H14Z" fill="#fff"/>'
                  '<path d="M20 29v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>'),
         "hero": "mittig",

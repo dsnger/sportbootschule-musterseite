@@ -4,8 +4,8 @@
 Fest bleibt der geprüfte Kern (Inhalte, Seiten, Buchung, Barrierefreiheit, SEO, Skripte).
 Hier wechseln Aufbau, Raster, Navigation, Sektionen und Gewichtung der Inhalte.
 
-A  Magazin: Kopfzeile wie eine Zeitung, große Serifen, Kursverzeichnis, Lesespalte mit Inhaltsverzeichnis.
-B  Werkzeug: feste Seitenleiste, Terminliste statt Bild im Hero, Vergleichstabellen, Buchungskarte.
+A  Hanseatisch: Marke mittig, Rubriken auf Marineblau, Hafenbild mit Karte, Preisliste, Lesespalte mit Inhaltsverzeichnis.
+B  Familienbetrieb: schwebende Menüinsel, Inhaber vorn, Brief mit Unterschrift, Vergleichstabelle, Buchungskarte.
 C  Bildstark: Vollbild-Menü, drei Bildwege, Kurse als Karussell, Kursseite mit Vollbild-Kopf.
 """
 import datetime as dt
@@ -214,11 +214,17 @@ def kontakt_band():
     mail = f'<a href="mailto:{SCHULE["email"]}">{icon("mail")}{SCHULE["email"]}</a>'
     wa = f'<a href="{SCHULE["whatsapp_href"]}" rel="noopener">{icon("message-circle")}WhatsApp</a>'
     if V["id"] == "a":
-        return f'''<section class="section kontakt-a" aria-labelledby="kontakt-band"><div class="wrap">
-  <h2 id="kontakt-band">Fragen zu Kurs oder Termin?</h2>
-  <p class="lead">Wir beraten Sie gern, auch zur Frage, welcher Schein zu Ihren Plänen passt. {e(T['zeiten'])}.</p>
-  <p class="contact-line">{tel}{mail}{wa}</p>
-  <p class="mb-0"><a class="link-arrow" href="/kontakt/">Nachricht schreiben {icon("arrow-right")}</a></p>
+        return f'''<section class="kontakt-a" aria-labelledby="kontakt-band"><div class="wrap kontakt-a-grid">
+  <div class="kontakt-a-text">
+    <h2 id="kontakt-band">Fragen zu Kurs oder Termin?</h2>
+    <p>Wir beraten Sie gern, auch zur Frage, welcher Schein zu Ihren Plänen passt. {e(T['zeiten'])}.</p>
+    <p class="contact-line">{tel}{mail}{wa}</p>
+    <a class="btn btn-secondary" href="/kontakt/">Nachricht schreiben</a>
+  </div>
+  <ul class="kontakt-a-orte">
+    <li><h3>{e(T["name"])}</h3><p>Theorie, Büro und Prüfungen</p><address>{e(T["strasse"])}, {T["plz"]} {e(T["ort"])}</address></li>
+    <li><h3>{e(P["name"])}</h3><p>Praxis und Bootsverleih</p><address>{e(P["strasse"])}, {P["plz"]} {e(P["ort"])}</address></li>
+  </ul>
 </div></section>'''
     if V["id"] == "b":
         return f'''<section class="section kontakt-b" aria-labelledby="kontakt-band"><div class="wrap"><div class="kontakt-b-karte">
@@ -230,11 +236,15 @@ def kontakt_band():
   </div>
   <a class="btn btn-secondary" href="/kontakt/">Nachricht schreiben</a>
 </div></div></section>'''
-    return f'''<section class="kontakt-c" aria-labelledby="kontakt-band"><div class="wrap">
-  <h2 id="kontakt-band">Noch Fragen vor dem Ablegen?</h2>
-  <p>Wir helfen Ihnen bei der Wahl des Scheins und finden den passenden Termin. {e(T['zeiten'])}.</p>
-  <p class="contact-line">{tel}{mail}{wa}</p>
-  <a class="btn btn-secondary" href="/kontakt/">Nachricht schreiben</a>
+    return f'''<section class="kontakt-c" aria-labelledby="kontakt-band"><div class="wrap kontakt-c-grid">
+  <div class="kontakt-c-text">
+    <h2 id="kontakt-band">Noch Fragen vor dem Ablegen?</h2>
+    <p>Wir helfen Ihnen bei der Wahl des Scheins und finden den passenden Termin. {e(T['zeiten'])}.</p>
+    <a class="btn btn-secondary" href="/kontakt/">Nachricht schreiben</a>
+  </div>
+  <ul class="kontakt-c-wege">
+    <li>{tel}</li><li>{mail}</li><li>{wa}</li>
+  </ul>
 </div></section>'''
 
 
@@ -307,81 +317,63 @@ def startseite():
 
 def start_a():
     auswahl = [kurs(s) for s in ("sbf-binnen-motor", "sbf-binnen-segel", "sbf-see", "sks", "segelgrundkurs", "toern-kurz")]
-    hero = f'''<section class="hero-a"><div class="wrap">
-  <div class="hero-a-titel">
+    hero = f'''<section class="hero-a">
+  <div class="hero-a-bild">{bild("hafen-pano", "100vw", eager=True)}</div>
+  <div class="wrap"><div class="hero-a-karte">
     <h1>Bootsführerschein und Segeln lernen in Hamburg</h1>
-    <p class="lead">Sie lernen bei festen Lehrkräften in kleinen Gruppen. Die Prüfung legen Sie bei uns im Haus ab.</p>
+    <p class="lead">Seit {SCHULE["seit"]} lernen Sie bei uns mit festen Lehrkräften und in kleinen Gruppen. Die Prüfung legen Sie im eigenen Haus ab.</p>
     <div class="actions"><a class="btn btn-primary" href="/kurse/kursfinder/">Passenden Kurs finden</a>
     <a class="link-arrow" href="/termine/">Termine und Preise {icon("arrow-right")}</a></div>
+    <ul class="hero-a-fakten">
+      <li>{icon("users")}<span>Höchstens drei Personen an Bord</span></li>
+      <li>{icon("badge-check")}<span>Prüfung bei uns im Haus</span></li>
+      <li>{icon("star")}<span>{B["schnitt"]} von 5 aus {B["anzahl"]} Google-Bewertungen</span></li>
+    </ul>
+  </div></div>
+</section>'''
+
+    h = TEAM[0]
+    weitere = "".join(f'''<li><div class="team-a-foto">{bild(b, "96px", alt="")}</div><div><h3>{e(n)}</h3><p class="role">{e(r)}</p></div></li>''' for n, b, r, t, q in TEAM[1:])
+    gruender = f'''<section class="section gruender-a" aria-labelledby="h-team"><div class="wrap gruender-a-grid">
+  <figure class="gruender-a-bild">{bild(h[1], "(min-width: 960px) 460px, 100vw", alt="Henrik Brandt am Hafen")}</figure>
+  <div class="gruender-a-text">
+    <h2 id="h-team">Ein Gründer, der selbst noch unterrichtet</h2>
+    <p class="gruender-a-lead">Über 40.000 Seemeilen ist Henrik Brandt gesegelt, zweimal davon über den Atlantik. {SCHULE["seit"]} hat er Seezeichen gegründet.</p>
+    <p>Heute bereitet er vor allem auf SKS und SSS vor. Jule Petersen leitet die Schule und plant Kurse und Prüfungen. Beide stehen selbst im Unterricht und auf dem Steg. Deshalb steuern Sie in jeder Fahrstunde selbst.</p>
+    <p class="gruender-a-name">Henrik Brandt<span>Gründer und Ausbilder</span></p>
+    <ul class="team-a">{weitere}</ul>
+    <p class="mb-0"><a class="link-arrow" href="/ueber-uns/#team">Das ganze Team kennenlernen {icon("arrow-right")}</a></p>
   </div>
-  <figure class="hero-a-fig">{bild("hafen-pano", "(min-width: 1264px) 1200px, 100vw", eager=True)}
-  <figcaption>Traditionssegler im Hafen. Hier beginnen viele unserer Törns.</figcaption></figure>
 </div></section>'''
 
-    haltung = f'''<section class="section haltung-a" aria-labelledby="h-haltung"><div class="wrap a-zwei">
-  <h2 id="h-haltung">Wie wir ausbilden</h2>
-  <div>
-    <p class="a-standfirst">Wir möchten, dass Sie nach dem Kurs sicher fahren. Deshalb steuern Sie in jeder Fahrstunde selbst.</p>
-    <dl class="a-fakten">
-      <div><dt>An Bord</dt><dd>höchstens drei Personen</dd></div>
-      <div><dt>Prüfung</dt><dd>monatlich bei uns, März bis Oktober</dd></div>
-      <div><dt>Erfahrung</dt><dd>seit {SCHULE["seit"]}, über 6.000 Scheine</dd></div>
-    </dl>
-  </div>
-</div></section>'''
-
-    verzeichnis = f'''<section class="section section--surface" aria-labelledby="h-verz"><div class="wrap a-zwei">
-  <div class="a-kopf-spalte"><h2 id="h-verz">Kursverzeichnis</h2><p class="muted">Eine Auswahl unserer meistgebuchten Kurse.</p>
-  <p><a class="link-arrow" href="/kurse/">Alle 15 Kurse {icon("arrow-right")}</a></p></div>
+    verzeichnis = f'''<section class="section section--surface" aria-labelledby="h-verz"><div class="wrap">
+  <div class="section-head section-head--row"><div><h2 id="h-verz">Die meistgebuchten Kurse</h2><p>Vom ersten Segeltag bis zum Küstenschein.</p></div>
+  <a class="link-arrow" href="/kurse/">Alle 15 Kurse vergleichen {icon("arrow-right")}</a></div>
   {index_zeilen(auswahl)}
 </div></section>'''
 
     t0 = BEWERTUNGEN[0]
-    zitat = f'''<section class="section zitat-a" aria-labelledby="h-stimmen"><div class="wrap">
+    zitat = f'''<section class="zitat-a" aria-labelledby="h-stimmen"><div class="wrap">
   <h2 id="h-stimmen" class="visually-hidden">Stimmen von Teilnehmenden</h2>
   <figure class="gross-zitat"><blockquote><p>„{e(t0[0])}“</p></blockquote>
-  <figcaption>{e(t0[1])}, {e(t0[2])}</figcaption></figure>
+  <figcaption>{e(t0[1])}<span>{e(t0[2])}</span></figcaption></figure>
   <p class="zitat-a-schnitt">{stars()}<span>{B["schnitt"]} von 5 aus {B["anzahl"]} Bewertungen bei Google, Stand Dezember 2026</span></p>
 </div></section>'''
 
-    h = TEAM[0]
-    weitere = "".join(_team_li(*m) for m in TEAM[1:])
-    team_sec = f'''<section class="section section--surface portraet-a" aria-labelledby="h-team"><div class="wrap">
-  <div class="portraet-a-grid">
-    <figure class="portraet-a-bild">{bild(h[1], "(min-width: 960px) 460px, 100vw", alt="Henrik Brandt am Hafen")}
-    <figcaption>Henrik Brandt hat die Schule 2004 gegründet.</figcaption></figure>
-    <div class="portraet-a-text">
-      <h2 id="h-team">Ein Gründer, der selbst noch unterrichtet</h2>
-      <p class="a-standfirst a-standfirst--klein">Über 40.000 Seemeilen ist Henrik Brandt gesegelt, zweimal davon über den Atlantik.</p>
-      <div class="prose"><p>Heute bereitet er vor allem auf SKS und SSS vor. Jule Petersen leitet die Schule und plant Kurse und Prüfungen. Beide stehen selbst im Unterricht und auf dem Steg.</p></div>
-      <ul class="team-a">{weitere}</ul>
-      <p class="mb-0"><a class="link-arrow" href="/ueber-uns/#team">Das ganze Team {icon("arrow-right")}</a></p>
-    </div>
-  </div>
-</div></section>'''
-
     tk = kurs("toern-kurz")
-    toern = f'''<section class="section" aria-labelledby="h-toerns"><div class="wrap">
-  <figure class="a-bild-breit">{bild("yacht-breit", "(min-width: 1264px) 1200px, 100vw")}<figcaption>Am Wind auf der Ostsee, unterwegs auf einem Ausbildungstörn.</figcaption></figure>
-  <div class="a-zwei mt-6"><h2 id="h-toerns">Mitsegeln auf Ostsee und Mittelmeer</h2>
-  <div class="prose"><p>Auf unseren Törns segeln Sie mit Skipper. Sie sammeln Seemeilen für den SKS oder genießen Urlaub an Bord.</p>
-  <p>Den Kurztörn ab Heiligenhafen segeln Sie ohne Vorkenntnisse, ab {euro(tk["preis"])}.</p>
-  <p class="mb-0"><a class="link-arrow" href="/toerns/">Törns ansehen {icon("arrow-right")}</a></p></div></div>
+    toern = f'''<section class="section toern-a" aria-labelledby="h-toerns"><div class="wrap">
+  <div class="toern-a-bild">{bild("yacht-breit", "(min-width: 1264px) 1200px, 100vw")}</div>
+  <div class="toern-a-karte"><h2 id="h-toerns">Mitsegeln auf Ostsee und Mittelmeer</h2>
+  <p>Auf unseren Törns segeln Sie mit Skipper. Sie sammeln Seemeilen für den SKS oder genießen Urlaub an Bord. Den Kurztörn ab Heiligenhafen segeln Sie ohne Vorkenntnisse, ab {euro(tk["preis"])}.</p>
+  <p class="mb-0"><a class="link-arrow" href="/toerns/">Alle Törns ansehen {icon("arrow-right")}</a></p></div>
 </div></section>'''
 
-    fragen = f'''<section class="section section--surface" aria-labelledby="h-faq"><div class="wrap a-zwei">
-  <div class="a-kopf-spalte"><h2 id="h-faq">Häufige Fragen</h2><p><a class="link-arrow" href="/wissen/faq/">Alle Antworten {icon("arrow-right")}</a></p></div>
+    fragen = f'''<section class="section section--surface" aria-labelledby="h-faq"><div class="wrap wrap--narrow">
+  <div class="section-head section-head--row"><div><h2 id="h-faq">Häufige Fragen</h2></div>
+  <a class="link-arrow" href="/wissen/faq/">Alle Fragen und Antworten {icon("arrow-right")}</a></div>
   {faq_html(FAQ_ALLGEMEIN[:5])}
 </div></section>'''
-
-    orte = f'''<section class="section" aria-labelledby="h-orte"><div class="wrap a-zwei">
-  <h2 id="h-orte">Besuchen Sie uns</h2>
-  <div class="a-orte">
-    <div><h3>{e(T["name"])}</h3><p class="muted">Theorie, Büro und Prüfungen</p><address>{e(T["strasse"])}<br>{T["plz"]} {e(T["ort"])}</address><p class="small">{e(T["zeiten"])}.</p></div>
-    <div><h3>{e(P["name"])}</h3><p class="muted">Praxis und Bootsverleih</p><address>{e(P["strasse"])}<br>{P["plz"]} {e(P["ort"])}</address><p class="small">{e(P["zeiten"])}.</p></div>
-  </div>
-</div></section>'''
-    return hero + haltung + verzeichnis + zitat + team_sec + toern + fragen + orte + kontakt_band()
+    return hero + verzeichnis + gruender + zitat + toern + fragen + kontakt_band()
 
 
 def kurs_media(k, hl="h3"):
@@ -469,9 +461,9 @@ def start_b():
   </ol>
 </div></section>'''
 
-    fragen = f'''<section class="section" aria-labelledby="h-faq"><div class="wrap b-zwei">
-  <div><h2 id="h-faq">Häufige Fragen</h2><p class="muted">Ihre Frage ist nicht dabei? Jule antwortet Ihnen gern.</p>
-  <p><a class="link-arrow" href="/wissen/faq/">Alle Antworten {icon("arrow-right")}</a></p></div>
+    fragen = f'''<section class="section" aria-labelledby="h-faq"><div class="wrap wrap--narrow">
+  <div class="section-head section-head--row"><div><h2 id="h-faq">Häufige Fragen</h2><p>Ihre Frage ist nicht dabei? Jule antwortet Ihnen gern.</p></div>
+  <a class="link-arrow" href="/wissen/faq/">Alle Fragen und Antworten {icon("arrow-right")}</a></div>
   {faq_html(FAQ_ALLGEMEIN[:5])}
 </div></section>'''
 
@@ -547,9 +539,9 @@ def start_c():
   <ul class="team team--auto">{team}</ul>
 </div></section>'''
 
-    fragen = f'''<section class="section" aria-labelledby="h-faq"><div class="wrap">
+    fragen = f'''<section class="section" aria-labelledby="h-faq"><div class="wrap wrap--narrow">
   <div class="section-head section-head--row"><div><h2 id="h-faq">Häufige Fragen</h2></div>
-  <a class="link-arrow" href="/wissen/faq/">Alle Antworten {icon("arrow-right")}</a></div>
+  <a class="link-arrow" href="/wissen/faq/">Alle Fragen und Antworten {icon("arrow-right")}</a></div>
   {faq_html(FAQ_ALLGEMEIN[:5])}
 </div></section>'''
     return hero + wege_sec + kurse_sec + zahlen + stimme + schritte + team_sec + fragen + kontakt_band()

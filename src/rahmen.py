@@ -10,7 +10,7 @@ from varianten import V
 
 ROOT_BASE = "https://dsnger.github.io/sportbootschule-musterseite/"
 BASE = ROOT_BASE + V["pfad"]
-VERSION = "20261205-3"
+VERSION = "20261206-1"
 
 NAV = [
     ("/kurse/", "Kurse"),

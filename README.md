@@ -14,7 +14,7 @@ Drei weitere erfundene Schulen auf demselben Kern (Seiten, Inhalte, Buchung, Bar
 
 | Variante | Name | Idee | Navigation | Startseite | Kursübersicht | Kursseite |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | Seezeichen | Magazin | Kopfzeile wie eine Zeitung, Rubriken darunter | zentriertes Titelblatt, Panorama mit Bildunterschrift, Initiale, Kursverzeichnis, großes Zitat, Gründerporträt | Verzeichnis je Bereich | Lesespalte mit Inhaltsverzeichnis |
+| A | Seezeichen | hanseatisch-klassisch (Marineblau, Weiß, Signalrot; Jost und DM Sans) | Marke mittig, Rubriken auf marineblauer Leiste | Hafenbild über die volle Breite mit weißer Karte, Kursauswahl als Preisliste, Gründerporträt mit Team, Stimme auf Marineblau, Törn-Bild mit Karte | Verzeichnis je Bereich | Lesespalte mit Inhaltsverzeichnis |
 | B | Möwenhus | Familienbetrieb | schwebende runde Kopfleiste | Inhaber Henrik und Jule im Hero, freie Plätze, Brief mit Unterschrift, Team mit runden Porträts | Vergleichstabelle | Buchungskarte mit persönlicher Ansprechpartnerin |
 | C | Luvkante | bildstark | Vollbild-Menü auf allen Breiten | Vollbild-Hero, drei Bildwege, Karussell, große Zahlen | Bildband je Bereich | Bild neben dem Titel, Termine als Kacheln |
 

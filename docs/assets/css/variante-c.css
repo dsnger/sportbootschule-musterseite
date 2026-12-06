@@ -100,7 +100,8 @@ main picture img { filter: saturate(1.1) contrast(1.03); }
   .kurs-c-kopf .hero-bg { grid-column: 2; grid-row: 1; aspect-ratio: auto; }
   .kurs-c-kopf .kurs-c-text { grid-column: 1; grid-row: 1; align-self: center; max-width: none; margin: 0; padding-inline: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))) var(--s7); padding-block: var(--s8) calc(var(--s8) + 16px); }
 }
-.kurs-c-kopf h1 { color: #fff; max-width: 18ch; hyphens: auto; -webkit-hyphens: auto; }
+.kurs-c-kopf h1 { color: #fff; max-width: 18ch; font-size: clamp(2.125rem, 1.3rem + 2.4vw, 3.5rem); hyphens: manual; -webkit-hyphens: manual; }
+@media (max-width: 479px) { .kurs-c-kopf h1 { hyphens: auto; -webkit-hyphens: auto; } }
 .kurs-c-kopf .lead { color: #e6eef5; font-size: 1.25rem; margin: 0; }
 .kurs-c-kopf .breadcrumb, .kurs-c-kopf .breadcrumb a { color: #e6eef5; }
 .kurs-c-kopf .breadcrumb li + li::before { color: var(--hell); }
@@ -134,7 +135,7 @@ main picture img { filter: saturate(1.1) contrast(1.03); }
 .zahlen-c { background: var(--navy); color: #fff; padding-block: var(--s8); }
 .zahlen-c-liste { display: grid; gap: var(--s6); margin: 0; }
 @media (min-width: 768px) { .zahlen-c-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.zahlen-c-liste div { display: flex; flex-direction: column-reverse; }
+.zahlen-c-liste div { display: flex; flex-direction: column-reverse; align-items: center; text-align: center; }
 .zahlen-c-liste dd { margin: 0; font-family: var(--cond); font-weight: 700; font-size: clamp(4rem, 2.5rem + 5vw, 7rem); line-height: .95; }
 .zahlen-c-liste dt { color: var(--hell); font-weight: 600; margin-top: var(--s2); }
 
@@ -169,9 +170,14 @@ main picture img { filter: saturate(1.1) contrast(1.03); }
 @media (min-width: 1024px) { .kontakt-c { padding-block: var(--s9); } }
 .kontakt-c h2 { color: #fff; font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem); max-width: 16ch; }
 .kontakt-c p { color: #e6eef5; max-width: 46ch; }
-.kontakt-c .contact-line { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); margin: var(--s5) 0 var(--s6); max-width: none; }
-.kontakt-c .contact-line a { display: inline-flex; align-items: center; gap: var(--s2); color: #fff; font-weight: 600; min-height: 44px; }
-.kontakt-c .contact-line svg { width: 20px; height: 20px; color: var(--hell); }
+.kontakt-c-grid { display: grid; gap: var(--s6); }
+@media (min-width: 960px) { .kontakt-c-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s8); align-items: center; } }
+.kontakt-c-text p { margin-bottom: var(--s6); }
+.kontakt-c-wege { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+.kontakt-c-wege li { margin: 0; }
+.kontakt-c-wege a { display: flex; align-items: center; gap: var(--s4); min-height: 64px; padding: var(--s3) var(--s5); background: rgba(255, 255, 255, .08); border-radius: var(--r-md); color: #fff; font-family: var(--cond); font-weight: 700; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); text-decoration: none; overflow-wrap: anywhere; }
+.kontakt-c-wege a:hover { background: rgba(255, 255, 255, .14); }
+.kontakt-c-wege svg { width: 24px; height: 24px; color: var(--hell); flex-shrink: 0; }
 .kontakt-c .btn-secondary { background: #fff; color: var(--navy); }
 .kontakt-c .btn-secondary:hover { background: var(--surface-2); }
 .kontakt-c :focus-visible { outline-color: var(--accent); }
@@ -189,6 +195,7 @@ main picture img { filter: saturate(1.1) contrast(1.03); }
 .page-head--c .chips a:hover { background: rgba(255, 255, 255, .2); }
 .page-head--c :focus-visible { outline-color: var(--accent); }
 .page-head--c + .section--surface::before { content: none; }
+.page-head--c + .section--tight { padding-top: var(--s7); }
 
 /* ---------- Kursübersicht: Bildband je Bereich ---------- */
 .kat-c { padding-block: var(--s7); }

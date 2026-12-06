@@ -89,7 +89,7 @@ input:hover, select:hover, textarea:hover { border-color: #86a39d; }
 .kmed-bild img { object-fit: cover; }
 .kmed h3 { margin: var(--s1) 0 var(--s2); }
 .kmed-text p { margin: 0; color: var(--muted); font-size: 1rem; }
-.kmed-text .kmed-fuss { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s2) var(--s4); margin-top: var(--s3); }
+.kmed-text .kmed-fuss { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s4); margin-top: var(--s3); }
 .kmed-fuss .price { color: var(--ink); font-size: 1.25rem; }
 @media (max-width: 479px) { .kmed { grid-template-columns: 80px minmax(0, 1fr); gap: var(--s4); } }
 
